@@ -1,0 +1,46 @@
+{
+  "email-chatbot": [
+    {
+      "id": "a",
+      "title": "Inbox replies itself.",
+      "tag": "Text-led",
+      "url": "/thumbnails/email-chatbot/a.html"
+    },
+    {
+      "id": "b",
+      "title": "240 emails replied today.",
+      "tag": "Data-led",
+      "url": "/thumbnails/email-chatbot/b.html"
+    },
+    {
+      "id": "c",
+      "title": "AI handled this in 0.6s.",
+      "tag": "Product-led",
+      "url": "/thumbnails/email-chatbot/c.html"
+    },
+    {
+      "id": "d",
+      "title": "Reply to every email in seconds.",
+      "tag": "Inbox + Floating Logos",
+      "url": "/thumbnails/email-chatbot/d.html"
+    },
+    {
+      "id": "e",
+      "title": "AI for Email Support.",
+      "tag": "Floating Icons + Doodles",
+      "url": "/thumbnails/email-chatbot/e.html"
+    },
+    {
+      "id": "f",
+      "title": "YourGPT AI for Email Support.",
+      "tag": "Brand Lockup + Cluster",
+      "url": "/thumbnails/email-chatbot/f.html"
+    },
+    {
+      "id": "g",
+      "title": "AI Agent for Email Support.",
+      "tag": "Illustrated 3D Icons",
+      "url": "/thumbnails/email-chatbot/g.html"
+    }
+  ]
+}

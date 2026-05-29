@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Email Chatbot — Variant A</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #FAF8F2;
+        --ink: #0A0A0A;
+        --muted: #71706C;
+        --primary: #2563FF;
+        --primary-deep: #1B47E0;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: 'Inter', system-ui, sans-serif;
+        background: #efeae0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+      }
+      .thumb {
+        width: 1280px;
+        height: 720px;
+        background: var(--bg);
+        position: relative;
+        overflow: hidden;
+        font-feature-settings: 'ss01';
+      }
+      /* Subtle warm radial */
+      .thumb::before {
+        content: '';
+        position: absolute;
+        inset: -40%;
+        background: radial-gradient(60% 60% at 30% 35%, rgba(37, 99, 255, 0.06) 0%, transparent 60%);
+        pointer-events: none;
+      }
+      /* Grid scaffold (off in render but useful while iterating) */
+      .stage {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 64px 88px;
+      }
+      .eyebrow {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 14px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 28px;
+      }
+      .eyebrow-num {
+        color: var(--primary);
+        font-weight: 600;
+        margin-right: 12px;
+      }
+      .title {
+        font-size: 152px;
+        font-weight: 500;
+        line-height: 0.96;
+        letter-spacing: -0.045em;
+        color: var(--ink);
+        margin: 0;
+        max-width: 1080px;
+      }
+      .title .accent {
+        display: inline-block;
+        position: relative;
+        font-weight: 800;
+        color: var(--primary);
+      }
+      .title .accent::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0.04em;
+        height: 8px;
+        width: 100%;
+        background: var(--primary);
+        border-radius: 4px;
+      }
+      .subhead {
+        margin-top: 36px;
+        font-size: 26px;
+        font-weight: 400;
+        color: var(--muted);
+        letter-spacing: -0.005em;
+        max-width: 720px;
+      }
+      .footer {
+        position: absolute;
+        left: 88px;
+        right: 88px;
+        bottom: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .lockup {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .logo-chip {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: #fff;
+        border: 1px solid rgba(10,10,10,0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 1px 2px rgba(10,10,10,0.04), 0 4px 12px rgba(37,99,255,0.10);
+      }
+      .logo-chip img { width: 70%; height: 70%; object-fit: contain; }
+      .lockup-label {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 12px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .url {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 14px;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+      /* Decorative grain — subtle film texture */
+      .grain {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.04;
+        mix-blend-mode: multiply;
+        background-image: radial-gradient(rgba(0,0,0,0.7) 1px, transparent 1px);
+        background-size: 3px 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="thumb">
+      <div class="stage">
+        <div class="eyebrow">
+          <span class="eyebrow-num">A</span>
+          AI Email Chatbot
+        </div>
+        <h1 class="title">
+          Inbox replies<br /><span class="accent">itself.</span>
+        </h1>
+        <p class="subhead">YourGPT drafts every reply for you — in 0.6 seconds.</p>
+      </div>
+
+      <div class="footer">
+        <div class="lockup">
+          <span class="logo-chip">
+            <img src="/products/yourgpt/design-system/assets/logos/yourgpt-chatbot-logo.svg" alt="YourGPT" />
+          </span>
+          <span class="lockup-label">YourGPT</span>
+        </div>
+        <span class="url">yourgpt.ai</span>
+      </div>
+
+      <div class="grain"></div>
+    </div>
+      <script src="/thumbnails/_capture.js"></script>
+  </body>
+</html>

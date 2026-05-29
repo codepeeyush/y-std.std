@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCP360 — Design System</title>
+  <style>
+    @font-face { font-family: 'Geist'; src: url('assets/fonts/Geist-VariableFont_wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+    @font-face { font-family: 'Geist Mono'; src: url('assets/fonts/GeistMono-VariableFont_wght.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+  </style>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* ── Brand ── */
+      --brand-purple: #831DFF;
+      --brand-gradient-start: #9B99FE;
+      --brand-gradient-end: #2BC8B7;
+      --brand-green-light: #1a7a4a;
+      --brand-green-dark: #00ff88;
+
+      /* ── Primary (OKLCH → approx hex) ── */
+      --primary:        oklch(0.606 0.25 292.717);   /* ≈ #7C3AED */
+      --primary-dark:   oklch(0.5   0.25 292.717);   /* ≈ #5B21B6 */
+      --primary-light:  oklch(0.85  0.15 292.717);   /* ≈ #C4B5FD */
+      --primary-fg:     oklch(0.969 0.016 293.756);
+
+      /* ── Surfaces (Light) ── */
+      --background:     oklch(1 0 0);
+      --card:           oklch(1 0 0);
+      --popover:        oklch(1 0 0);
+      --secondary:      oklch(0.967 0.001 286.375);
+      --muted:          oklch(0.967 0.001 286.375);
+      --accent:         oklch(0.967 0.001 286.375);
+      --sidebar:        oklch(0.985 0 0);
+
+      /* ── Text (Light) ── */
+      --foreground:      oklch(0.141 0.005 285.823);
+      --muted-fg:        oklch(0.552 0.016 285.938);
+      --secondary-fg:    oklch(0.21  0.006 285.885);
+
+      /* ── Border / Ring (Light) ── */
+      --border:         oklch(0.92 0.004 286.32);
+      --input:          oklch(0.92 0.004 286.32);
+      --ring:           oklch(0.705 0.015 286.067);
+      --destructive:    oklch(0.577 0.245 27.325);
+
+      /* ── Radius ── */
+      --radius:    0.625rem;
+      --radius-sm: calc(0.625rem - 4px);
+      --radius-md: calc(0.625rem - 2px);
+      --radius-lg: 0.625rem;
+      --radius-xl: calc(0.625rem + 4px);
+
+      /* ── Font ── */
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-mono: 'Geist Mono', monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: #f5f5f8;
+      color: var(--foreground);
+      line-height: 1.6;
+      padding: 48px 32px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ── Page header ── */
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 64px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid oklch(0.92 0.004 286.32);
+    }
+    .page-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #831DFF;
+      background: rgba(131,29,255,0.08);
+      padding: 4px 10px;
+      border-radius: 9999px;
+      width: fit-content;
+      margin-bottom: 12px;
+    }
+    .page-title { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+    .page-subtitle { font-size: 14px; color: oklch(0.552 0.016 285.938); max-width: 420px; margin-top: 6px; }
+
+    /* ── Section ── */
+    section { margin-bottom: 56px; }
+    .section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: oklch(0.552 0.016 285.938); margin-bottom: 20px; }
+    .section-title { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 4px; }
+    .section-desc { font-size: 13px; color: oklch(0.552 0.016 285.938); margin-bottom: 20px; }
+
+    /* ── Logo cards ── */
+    .logo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .logo-card {
+      background: #fff;
+      border: 1px solid oklch(0.92 0.004 286.32);
+      border-radius: 12px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .logo-card.dark-bg { background: oklch(0.141 0.005 285.823); border-color: oklch(0.274 0.006 286.033); }
+    .logo-card.brand-bg { background: #831DFF; border-color: #5B21B6; }
+    .logo-card .lbl { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: oklch(0.552 0.016 285.938); }
+    .logo-card.dark-bg .lbl, .logo-card.brand-bg .lbl { color: rgba(255,255,255,0.5); }
+
+    /* ── Palette ── */
+    .palette-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .swatch { display: flex; flex-direction: column; gap: 8px; min-width: 90px; }
+    .swatch-color { height: 56px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.07); }
+    .swatch-name { font-size: 11px; font-weight: 600; }
+    .swatch-value { font-family: var(--font-mono); font-size: 10px; color: oklch(0.552 0.016 285.938); }
+
+    /* ── Surfaces grid ── */
+    .surfaces-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+    .surface-card { border: 1px solid oklch(0.92 0.004 286.32); border-radius: 12px; overflow: hidden; background: #fff; }
+    .surface-preview { height: 60px; border-bottom: 1px solid oklch(0.92 0.004 286.32); }
+    .surface-info { padding: 12px; }
+    .surface-info .name { font-size: 12px; font-weight: 600; margin-bottom: 2px; }
+    .surface-info .var { font-family: var(--font-mono); font-size: 10px; color: oklch(0.552 0.016 285.938); }
+    .surface-info .val { font-family: var(--font-mono); font-size: 10px; color: oklch(0.705 0.015 286.067); margin-top: 2px; }
+
+    /* ── Table ── */
+    .table-wrap { background: #fff; border: 1px solid oklch(0.92 0.004 286.32); border-radius: 12px; overflow: hidden; }
+    .token-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .token-table th { text-align: left; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: oklch(0.552 0.016 285.938); padding: 10px 14px; border-bottom: 1px solid oklch(0.92 0.004 286.32); }
+    .token-table td { padding: 10px 14px; border-bottom: 1px solid oklch(0.92 0.004 286.32); vertical-align: middle; }
+    .token-table tr:last-child td { border-bottom: none; }
+    .dot { display: inline-block; width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.09); vertical-align: middle; margin-right: 7px; flex-shrink: 0; }
+    .token-table code { font-family: var(--font-mono); font-size: 11px; background: oklch(0.967 0.001 286.375); padding: 2px 6px; border-radius: 3px; }
+
+    /* ── Dark strip ── */
+    .dark-strip { background: oklch(0.141 0.005 285.823); border-radius: 14px; padding: 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+    .dark-swatch-color { height: 44px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); }
+    .dark-swatch-name { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.8); margin-top: 8px; }
+    .dark-swatch-val { font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,0.38); margin-top: 2px; }
+
+    /* ── Radius ── */
+    .radius-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; }
+    .radius-item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .radius-box { background: rgba(131,29,255,0.08); border: 2px solid #831DFF; width: 64px; height: 64px; }
+    .r-label { font-size: 11px; font-weight: 600; text-align: center; }
+    .r-val { font-family: var(--font-mono); font-size: 10px; color: oklch(0.552 0.016 285.938); text-align: center; }
+
+    /* ── Type stack ── */
+    .type-stack { display: flex; flex-direction: column; gap: 0; }
+    .type-row { display: flex; align-items: baseline; gap: 24px; padding: 20px 0; border-bottom: 1px solid oklch(0.92 0.004 286.32); }
+    .type-row:last-child { border-bottom: none; }
+    .type-meta { min-width: 150px; flex-shrink: 0; }
+    .type-label { font-size: 11px; font-weight: 600; color: oklch(0.552 0.016 285.938); text-transform: uppercase; letter-spacing: 0.08em; }
+    .type-spec { font-family: var(--font-mono); font-size: 10px; color: oklch(0.705 0.015 286.067); margin-top: 4px; }
+
+    /* ── mTarsier accent ── */
+    .tarsier-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .tarsier-card { border-radius: 12px; padding: 20px; min-width: 160px; }
+    .tarsier-card .t-label { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.6; margin-bottom: 8px; }
+    .tarsier-card .t-name { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .tarsier-card .t-val { font-family: var(--font-mono); font-size: 11px; opacity: 0.65; }
+
+    /* ── Gradient pill ── */
+    .gradient-preview {
+      height: 56px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #9B99FE 0%, #2BC8B7 100%);
+      margin-bottom: 20px;
+    }
+    .gradient-stops { display: flex; gap: 12px; }
+  </style>
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header class="page-header">
+    <div>
+      <span class="page-badge">Design System</span>
+      <h1 class="page-title">MCP360</h1>
+      <p class="page-subtitle">Colors, surfaces, typography, radius, and tokens for the MCP360 website.</p>
+    </div>
+    <img src="assets/mcp360-logo.svg" alt="MCP360" style="height:44px;width:auto;flex-shrink:0;" />
+  </header>
+
+
+  <!-- ── 01 Logo ── -->
+  <section>
+    <p class="section-label">01 — Logo</p>
+    <h2 class="section-title">Logo</h2>
+    <p class="section-desc">Wordmark and symbol across surfaces. Use SVG files from <code style="font-family:var(--font-mono);font-size:11px;background:oklch(0.967 0.001 286.375);padding:2px 6px;border-radius:3px;">assets/</code>.</p>
+
+    <div class="logo-grid">
+      <div class="logo-card">
+        <span class="lbl">On White</span>
+        <img src="assets/mcp360-logo.svg" alt="MCP360 Logo" style="height:48px;width:auto;" />
+      </div>
+      <div class="logo-card dark-bg">
+        <span class="lbl">On Dark</span>
+        <img src="assets/mcp360-logo.svg" alt="MCP360 Logo" style="height:48px;width:auto;" />
+      </div>
+      <div class="logo-card brand-bg">
+        <span class="lbl">On Brand</span>
+        <img src="assets/mcp360-logo.svg" alt="MCP360 Logo" style="height:48px;width:auto;" />
+      </div>
+      <div class="logo-card" style="align-items:flex-start;">
+        <span class="lbl">Symbol / Icon</span>
+        <img src="assets/mcp360-logo-symbol.svg" alt="MCP360 Symbol" style="height:60px;width:auto;" />
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 02 Brand Colors ── -->
+  <section>
+    <p class="section-label">02 — Brand</p>
+    <h2 class="section-title">Brand Colors</h2>
+    <p class="section-desc">Core brand palette — logo purple and primary OKLCH scale.</p>
+
+    <!-- Logo purple -->
+    <p style="font-size:12px;font-weight:600;margin-bottom:12px;">Logo Purple</p>
+    <div class="palette-row" style="margin-bottom:28px;">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#5B21B6;"></div>
+        <div class="swatch-name">Purple Deep</div>
+        <div class="swatch-value">#5B21B6</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#831DFF;"></div>
+        <div class="swatch-name">Brand Purple</div>
+        <div class="swatch-value">#831DFF</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#9B99FE;"></div>
+        <div class="swatch-name">Purple Light</div>
+        <div class="swatch-value">#9B99FE</div>
+      </div>
+    </div>
+
+    <!-- Primary OKLCH scale -->
+    <p style="font-size:12px;font-weight:600;margin-bottom:12px;">Primary Scale (OKLCH)</p>
+    <div class="palette-row">
+      <div class="swatch">
+        <div class="swatch-color" style="background:oklch(0.5 0.25 292.717);"></div>
+        <div class="swatch-name">Primary Dark</div>
+        <div class="swatch-value">oklch(0.5 0.25 292)</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:oklch(0.606 0.25 292.717);"></div>
+        <div class="swatch-name">Primary</div>
+        <div class="swatch-value">oklch(0.606 0.25 292)</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:oklch(0.85 0.15 292.717);"></div>
+        <div class="swatch-name">Primary Light</div>
+        <div class="swatch-value">oklch(0.85 0.15 292)</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:oklch(0.969 0.016 293.756);border:1px solid #ddd;"></div>
+        <div class="swatch-name">Primary Fg</div>
+        <div class="swatch-value">oklch(0.969 0.016 293)</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 03 Light Surfaces ── -->
+  <section>
+    <p class="section-label">03 — Surfaces</p>
+    <h2 class="section-title">Light Mode Surfaces</h2>
+    <p class="section-desc">Semantic surface tokens from globals.css using OKLCH color space.</p>
+
+    <div class="surfaces-grid">
+      <div class="surface-card">
+        <div class="surface-preview" style="background:oklch(1 0 0);"></div>
+        <div class="surface-info"><div class="name">Background</div><div class="var">--background</div><div class="val">oklch(1 0 0)</div></div>
+      </div>
+      <div class="surface-card">
+        <div class="surface-preview" style="background:oklch(1 0 0);"></div>
+        <div class="surface-info"><div class="name">Card</div><div class="var">--card</div><div class="val">oklch(1 0 0)</div></div>
+      </div>
+      <div class="surface-card">
+        <div class="surface-preview" style="background:oklch(0.985 0 0);"></div>
+        <div class="surface-info"><div class="name">Sidebar</div><div class="var">--sidebar</div><div class="val">oklch(0.985 0 0)</div></div>
+      </div>
+      <div class="surface-card">
+        <div class="surface-preview" style="background:oklch(0.967 0.001 286.375);"></div>
+        <div class="surface-info"><div class="name">Secondary / Muted</div><div class="var">--secondary</div><div class="val">oklch(0.967 0.001 286)</div></div>
+      </div>
+      <div class="surface-card">
+        <div class="surface-preview" style="background:oklch(0.92 0.004 286.32);"></div>
+        <div class="surface-info"><div class="name">Border / Input</div><div class="var">--border</div><div class="val">oklch(0.92 0.004 286)</div></div>
+      </div>
+      <div class="surface-card">
+        <div class="surface-preview" style="background:oklch(0.606 0.25 292.717);"></div>
+        <div class="surface-info"><div class="name">Primary</div><div class="var">--primary</div><div class="val">oklch(0.606 0.25 292)</div></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 04 Text Colors ── -->
+  <section>
+    <p class="section-label">04 — Text</p>
+    <h2 class="section-title">Text Colors</h2>
+    <p class="section-desc">Foreground tokens for all text scenarios, both modes.</p>
+
+    <div class="table-wrap" style="margin-bottom:20px;">
+      <table class="token-table">
+        <thead>
+          <tr><th>Token</th><th>Light</th><th>Dark</th><th>Usage</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>--foreground</code></td>
+            <td><span class="dot" style="background:oklch(0.141 0.005 285.823);"></span>oklch(0.141 0.005 285)</td>
+            <td><span class="dot" style="background:oklch(0.985 0 0);border:1px solid #ddd;"></span>oklch(0.985 0 0)</td>
+            <td>Primary body text</td>
+          </tr>
+          <tr>
+            <td><code>--muted-foreground</code></td>
+            <td><span class="dot" style="background:oklch(0.552 0.016 285.938);"></span>oklch(0.552 0.016 285)</td>
+            <td><span class="dot" style="background:oklch(0.705 0.015 286.067);"></span>oklch(0.705 0.015 286)</td>
+            <td>Secondary / captions</td>
+          </tr>
+          <tr>
+            <td><code>--primary-foreground</code></td>
+            <td><span class="dot" style="background:oklch(0.969 0.016 293.756);border:1px solid #ddd;"></span>oklch(0.969 0.016 293)</td>
+            <td><span class="dot" style="background:oklch(0.969 0.016 293.756);border:1px solid #555;"></span>oklch(0.969 0.016 293)</td>
+            <td>Text on primary bg</td>
+          </tr>
+          <tr>
+            <td><code>--secondary-foreground</code></td>
+            <td><span class="dot" style="background:oklch(0.21 0.006 285.885);"></span>oklch(0.21 0.006 285)</td>
+            <td><span class="dot" style="background:oklch(0.985 0 0);border:1px solid #ddd;"></span>oklch(0.985 0 0)</td>
+            <td>Text on secondary bg</td>
+          </tr>
+          <tr>
+            <td><code>--destructive</code></td>
+            <td><span class="dot" style="background:oklch(0.577 0.245 27.325);"></span>oklch(0.577 0.245 27)</td>
+            <td><span class="dot" style="background:oklch(0.704 0.191 22.216);"></span>oklch(0.704 0.191 22)</td>
+            <td>Error / danger</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Live preview -->
+    <div style="background:#fff;border:1px solid oklch(0.92 0.004 286.32);border-radius:12px;padding:24px;">
+      <p style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:oklch(0.552 0.016 285.938);margin-bottom:16px;">Preview</p>
+      <p style="color:oklch(0.141 0.005 285.823);margin-bottom:6px;font-size:13px;">Foreground — primary body text</p>
+      <p style="color:oklch(0.552 0.016 285.938);margin-bottom:6px;font-size:13px;">Muted foreground — secondary labels and captions</p>
+      <p style="color:oklch(0.606 0.25 292.717);margin-bottom:6px;font-size:13px;">Primary color — brand purple text</p>
+      <p style="color:oklch(0.577 0.245 27.325);font-size:13px;">Destructive — error message text</p>
+    </div>
+  </section>
+
+
+  <!-- ── 05 Dark Mode ── -->
+  <section>
+    <p class="section-label">05 — Dark Mode</p>
+    <h2 class="section-title">Dark Mode Surfaces</h2>
+    <p class="section-desc">Enable via <code style="font-family:var(--font-mono);font-size:11px;background:oklch(0.967 0.001 286.375);padding:2px 6px;border-radius:3px;">.dark</code> class — handled automatically by next-themes.</p>
+
+    <div class="dark-strip">
+      <div>
+        <div class="dark-swatch-color" style="background:oklch(0.141 0.005 285.823);"></div>
+        <div class="dark-swatch-name">Background</div>
+        <div class="dark-swatch-val">oklch(0.141 0.005 285)</div>
+      </div>
+      <div>
+        <div class="dark-swatch-color" style="background:oklch(0.21 0.006 285.885);"></div>
+        <div class="dark-swatch-name">Card / Popover</div>
+        <div class="dark-swatch-val">oklch(0.21 0.006 285)</div>
+      </div>
+      <div>
+        <div class="dark-swatch-color" style="background:oklch(0.274 0.006 286.033);"></div>
+        <div class="dark-swatch-name">Secondary / Muted</div>
+        <div class="dark-swatch-val">oklch(0.274 0.006 286)</div>
+      </div>
+      <div>
+        <div class="dark-swatch-color" style="background:oklch(1 0 0 / 10%);border:1px solid rgba(255,255,255,0.15);"></div>
+        <div class="dark-swatch-name">Border</div>
+        <div class="dark-swatch-val">oklch(1 0 0 / 10%)</div>
+      </div>
+      <div>
+        <div class="dark-swatch-color" style="background:oklch(0.65 0.24 293.009);"></div>
+        <div class="dark-swatch-name">Primary</div>
+        <div class="dark-swatch-val">oklch(0.65 0.24 293)</div>
+      </div>
+      <div>
+        <div class="dark-swatch-color" style="background:oklch(0.705 0.015 286.067);"></div>
+        <div class="dark-swatch-name">Muted fg</div>
+        <div class="dark-swatch-val">oklch(0.705 0.015 286)</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 06 Typography ── -->
+  <section>
+    <p class="section-label">06 — Typography</p>
+    <h2 class="section-title">Typography</h2>
+    <p class="section-desc">Geist Sans for UI/body, Geist Mono for code. Loaded via <code style="font-family:var(--font-mono);font-size:11px;background:oklch(0.967 0.001 286.375);padding:2px 6px;border-radius:3px;">next/font/google</code>.</p>
+
+    <div class="type-stack">
+      <div class="type-row">
+        <div class="type-meta"><div class="type-label">Display</div><div class="type-spec">32px / 700 / −0.03em</div></div>
+        <div style="font-size:32px;font-weight:700;letter-spacing:-0.03em;line-height:1.2;">MCP360 — Model Control</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-label">Heading 1</div><div class="type-spec">24px / 700 / −0.02em</div></div>
+        <div style="font-size:24px;font-weight:700;letter-spacing:-0.02em;line-height:1.3;">Connect Any MCP Server</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-label">Heading 2</div><div class="type-spec">20px / 600 / −0.01em</div></div>
+        <div style="font-size:20px;font-weight:600;letter-spacing:-0.01em;line-height:1.4;">Installation &amp; Configuration</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-label">Body</div><div class="type-spec">14px / 400</div></div>
+        <div style="font-size:14px;line-height:1.6;max-width:500px;color:oklch(0.141 0.005 285.823);">The easiest way to discover, install, and manage MCP servers for your AI workflow. Built for developers and teams moving fast.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-label">Label</div><div class="type-spec">11px / 600 / uppercase</div></div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:oklch(0.552 0.016 285.938);">Section Label · Category</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-label">Mono</div><div class="type-spec">12px / Geist Mono</div></div>
+        <div style="font-family:'Geist Mono',monospace;font-size:12px;line-height:1.6;">npm install @mcp360/client</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 07 Radius ── -->
+  <section>
+    <p class="section-label">07 — Radius</p>
+    <h2 class="section-title">Border Radius</h2>
+    <p class="section-desc">Base is <strong>0.625rem</strong> (10px) — slightly rounder than shadcn default.</p>
+
+    <div class="radius-row">
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:0;"></div>
+        <div class="r-label">None</div><div class="r-val">0</div>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:calc(0.625rem - 4px);"></div>
+        <div class="r-label">SM</div><div class="r-val">~6px<br><span style="color:#831DFF;font-size:9px;">--radius-sm</span></div>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:calc(0.625rem - 2px);"></div>
+        <div class="r-label">MD</div><div class="r-val">~8px<br><span style="color:#831DFF;font-size:9px;">--radius-md</span></div>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:0.625rem;"></div>
+        <div class="r-label">Default</div><div class="r-val">10px<br><span style="color:#831DFF;font-size:9px;">--radius</span></div>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:calc(0.625rem + 4px);"></div>
+        <div class="r-label">XL</div><div class="r-val">~14px<br><span style="color:#831DFF;font-size:9px;">--radius-xl</span></div>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:9999px;width:100px;height:40px;"></div>
+        <div class="r-label">Full</div><div class="r-val">9999px</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 08 mTarsier ── -->
+  <section>
+    <p class="section-label">08 — mTarsier</p>
+    <h2 class="section-title">mTarsier</h2>
+    <p class="section-desc">Open-source platform for managing MCP servers and clients — so Claude, Cursor, VS Code, and every AI tool you use always has the right MCP connections, without the chaos. Distributed as a standalone desktop app and featured within the MCP360 website. Has its own brand identity: forest green in light mode, biopunk neon green in dark mode.</p>
+
+    <!-- Logo -->
+    <p style="font-size:12px;font-weight:600;margin-bottom:12px;">Logo</p>
+    <div class="logo-grid" style="margin-bottom:28px;">
+      <div class="logo-card">
+        <span class="lbl">On White</span>
+        <img src="assets/mtarsier-logo-2-dark.svg" alt="mTarsier" style="width:100%;height:auto;max-height:56px;object-fit:contain;object-position:left;" />
+      </div>
+      <div class="logo-card dark-bg">
+        <span class="lbl">On Dark</span>
+        <img src="assets/mtarsier-logo-2.svg" alt="mTarsier" style="width:100%;height:auto;max-height:56px;object-fit:contain;object-position:left;" />
+      </div>
+      <div class="logo-card">
+        <span class="lbl">Mark / Icon</span>
+        <img src="assets/mTarsier.svg" alt="mTarsier icon" style="height:64px;width:auto;" />
+      </div>
+    </div>
+
+    <!-- Colors -->
+    <p style="font-size:12px;font-weight:600;margin-bottom:12px;">Accent Colors</p>
+    <div class="tarsier-row">
+      <div class="tarsier-card" style="background:#1a7a4a;color:#fff;">
+        <div class="t-label">Light Mode</div>
+        <div class="t-name">Forest Green</div>
+        <div class="t-val">#1a7a4a</div>
+      </div>
+      <div class="tarsier-card" style="background:rgba(26,122,74,0.08);border:1px solid rgba(26,122,74,0.3);color:#0f4a2a;">
+        <div class="t-label" style="color:#0f4a2a;opacity:1;">Light Subtle</div>
+        <div class="t-name">Green Tint</div>
+        <div class="t-val" style="color:#1a5c36;">rgba(26,122,74,0.08)</div>
+      </div>
+      <div class="tarsier-card" style="background:rgba(26,122,74,0.3);border:1px solid rgba(26,122,74,0.5);color:#0d3d22;">
+        <div class="t-label" style="color:#0d3d22;opacity:1;">Light Border</div>
+        <div class="t-name">Green Border</div>
+        <div class="t-val" style="color:#0f4a2a;">rgba(26,122,74,0.3)</div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;background:#080c0a;border-radius:14px;padding:16px;">
+      <div class="tarsier-row">
+        <div class="tarsier-card" style="background:#0f1a14;color:#00ff88;">
+          <div class="t-label" style="color:rgba(0,255,136,0.5);">Dark Mode</div>
+          <div class="t-name">Neon Green</div>
+          <div class="t-val" style="color:rgba(0,255,136,0.6);">#00ff88</div>
+        </div>
+        <div class="tarsier-card" style="background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.25);color:#00ff88;">
+          <div class="t-label" style="color:rgba(0,255,136,0.5);">Dark Subtle</div>
+          <div class="t-name">Neon Tint</div>
+          <div class="t-val" style="color:rgba(0,255,136,0.5);">rgba(0,255,136,0.08)</div>
+        </div>
+        <div class="tarsier-card" style="background:rgba(0,255,136,0.15);border:1px solid rgba(0,255,136,0.4);color:#00ff88;">
+          <div class="t-label" style="color:rgba(0,255,136,0.5);">Dark Border</div>
+          <div class="t-name">Neon Border</div>
+          <div class="t-val" style="color:rgba(0,255,136,0.5);">rgba(0,255,136,0.3)</div>
+        </div>
+        <div class="tarsier-card" style="background:#080c0a;border:1px solid rgba(0,255,136,0.25);">
+          <div class="t-label" style="color:rgba(0,255,136,0.5);">Dark FG on BG</div>
+          <div class="t-name" style="color:#080c0a;background:#00ff88;display:inline-block;padding:2px 8px;border-radius:4px;font-size:13px;">Text on Neon</div>
+          <div class="t-val" style="color:rgba(0,255,136,0.5);margin-top:8px;">#080c0a</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;background:#fff;border:1px solid oklch(0.92 0.004 286.32);border-radius:12px;padding:24px;">
+      <p style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:oklch(0.552 0.016 285.938);margin-bottom:16px;">CSS Tokens</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-family:'Geist Mono',monospace;font-size:12px;">
+        <div><span style="color:oklch(0.552 0.016 285.938);">--tarsier-accent</span></div><div style="color:#1a7a4a;">#1a7a4a (light) / #00ff88 (dark)</div>
+        <div><span style="color:oklch(0.552 0.016 285.938);">--tarsier-accent-fg</span></div><div>#ffffff (light) / #080c0a (dark)</div>
+        <div><span style="color:oklch(0.552 0.016 285.938);">--tarsier-accent-bg</span></div><div style="color:oklch(0.552 0.016 285.938);">8% opacity tint</div>
+        <div><span style="color:oklch(0.552 0.016 285.938);">--tarsier-accent-border</span></div><div style="color:oklch(0.552 0.016 285.938);">30% opacity border</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 09 Full Token Reference ── -->
+  <section>
+    <p class="section-label">09 — Tokens</p>
+    <h2 class="section-title">Full Token Reference</h2>
+    <p class="section-desc">All CSS custom properties from globals.css.</p>
+
+    <div class="table-wrap">
+      <table class="token-table">
+        <thead>
+          <tr><th style="width:200px;">Token</th><th>Light</th><th>Dark</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>--background</code></td><td><span class="dot" style="background:oklch(1 0 0);border:1px solid #eee;"></span>oklch(1 0 0)</td><td><span class="dot" style="background:oklch(0.141 0.005 285.823);"></span>oklch(0.141 0.005 285)</td></tr>
+          <tr><td><code>--foreground</code></td><td><span class="dot" style="background:oklch(0.141 0.005 285.823);"></span>oklch(0.141 0.005 285)</td><td><span class="dot" style="background:oklch(0.985 0 0);border:1px solid #555;"></span>oklch(0.985 0 0)</td></tr>
+          <tr><td><code>--card</code></td><td><span class="dot" style="background:oklch(1 0 0);border:1px solid #eee;"></span>oklch(1 0 0)</td><td><span class="dot" style="background:oklch(0.21 0.006 285.885);"></span>oklch(0.21 0.006 285)</td></tr>
+          <tr><td><code>--primary</code></td><td><span class="dot" style="background:oklch(0.606 0.25 292.717);"></span>oklch(0.606 0.25 292)</td><td><span class="dot" style="background:oklch(0.65 0.24 293.009);"></span>oklch(0.65 0.24 293)</td></tr>
+          <tr><td><code>--primary-dark</code></td><td><span class="dot" style="background:oklch(0.5 0.25 292.717);"></span>oklch(0.5 0.25 292)</td><td><span class="dot" style="background:oklch(0.55 0.24 293.009);"></span>oklch(0.55 0.24 293)</td></tr>
+          <tr><td><code>--primary-light</code></td><td><span class="dot" style="background:oklch(0.85 0.15 292.717);"></span>oklch(0.85 0.15 292)</td><td><span class="dot" style="background:oklch(0.75 0.2 293.009);"></span>oklch(0.75 0.2 293)</td></tr>
+          <tr><td><code>--primary-foreground</code></td><td><span class="dot" style="background:oklch(0.969 0.016 293.756);border:1px solid #ddd;"></span>oklch(0.969 0.016 293)</td><td><span class="dot" style="background:oklch(0.969 0.016 293.756);border:1px solid #555;"></span>oklch(0.969 0.016 293)</td></tr>
+          <tr><td><code>--secondary</code></td><td><span class="dot" style="background:oklch(0.967 0.001 286.375);"></span>oklch(0.967 0.001 286)</td><td><span class="dot" style="background:oklch(0.274 0.006 286.033);"></span>oklch(0.274 0.006 286)</td></tr>
+          <tr><td><code>--muted</code></td><td><span class="dot" style="background:oklch(0.967 0.001 286.375);"></span>oklch(0.967 0.001 286)</td><td><span class="dot" style="background:oklch(0.274 0.006 286.033);"></span>oklch(0.274 0.006 286)</td></tr>
+          <tr><td><code>--muted-foreground</code></td><td><span class="dot" style="background:oklch(0.552 0.016 285.938);"></span>oklch(0.552 0.016 285)</td><td><span class="dot" style="background:oklch(0.705 0.015 286.067);"></span>oklch(0.705 0.015 286)</td></tr>
+          <tr><td><code>--border</code></td><td><span class="dot" style="background:oklch(0.92 0.004 286.32);"></span>oklch(0.92 0.004 286)</td><td><span class="dot" style="background:rgba(255,255,255,0.1);border:1px solid #555;"></span>oklch(1 0 0 / 10%)</td></tr>
+          <tr><td><code>--destructive</code></td><td><span class="dot" style="background:oklch(0.577 0.245 27.325);"></span>oklch(0.577 0.245 27)</td><td><span class="dot" style="background:oklch(0.704 0.191 22.216);"></span>oklch(0.704 0.191 22)</td></tr>
+          <tr><td><code>--radius</code></td><td colspan="2">0.625rem (10px)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer style="padding-top:32px;border-top:1px solid oklch(0.92 0.004 286.32);display:flex;align-items:center;justify-content:space-between;font-size:12px;color:oklch(0.552 0.016 285.938);">
+    <span>MCP360 — Design System Reference</span>
+    <span style="font-family:'Geist Mono',monospace;">v1.0 · 2026</span>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Email Chatbot — Variant D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0A1628;
+        --bg-deep: #060e1a;
+        --primary: #2563FF;
+        --primary-deep: #1B47E0;
+        --primary-soft: rgba(37, 99, 255, 0.12);
+        --ink: #F4F6FA;
+        --muted: #8C95A8;
+        --card: #FFFFFF;
+        --card-ink: #0A1628;
+        --success: #34D399;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: 'Inter', system-ui, sans-serif;
+        background: #02060c;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+      }
+      .thumb {
+        width: 1280px;
+        height: 720px;
+        background: var(--bg);
+        position: relative;
+        overflow: hidden;
+        color: var(--ink);
+      }
+      /* Dotted pattern texture */
+      .thumb::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(255,255,255,0.045) 1.2px, transparent 1.2px);
+        background-size: 18px 18px;
+        background-position: 0 0;
+        pointer-events: none;
+      }
+      /* Soft brand bloom top-left */
+      .thumb::after {
+        content: '';
+        position: absolute;
+        left: -20%; top: -25%;
+        width: 80%; height: 80%;
+        background: radial-gradient(closest-side, rgba(37,99,255,0.20), transparent 70%);
+        pointer-events: none;
+      }
+
+      .stage {
+        position: relative;
+        z-index: 1;
+        width: 100%; height: 100%;
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        align-items: center;
+        gap: 40px;
+        padding: 60px 64px;
+      }
+
+      .left {
+        display: flex; flex-direction: column;
+        gap: 10px;
+      }
+      .eyebrow {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 13px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 18px;
+        display: flex; align-items: center; gap: 10px;
+      }
+      .eyebrow .dot {
+        width: 8px; height: 8px; border-radius: 50%;
+        background: var(--success);
+        box-shadow: 0 0 0 4px rgba(52,211,153,0.16);
+      }
+      .title {
+        font-size: 92px;
+        font-weight: 800;
+        line-height: 0.96;
+        letter-spacing: -0.045em;
+        color: var(--ink);
+        margin: 0;
+      }
+      .pill {
+        display: inline-block;
+        background: var(--primary);
+        color: #fff;
+        padding: 6px 24px 12px;
+        border-radius: 18px;
+        line-height: 1;
+        margin-top: 14px;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.2), 0 18px 38px rgba(37,99,255,0.40);
+      }
+      .pill em {
+        font-style: normal;
+        font-weight: 800;
+        letter-spacing: -0.045em;
+      }
+      .meta {
+        margin-top: 28px;
+        display: flex; align-items: center; gap: 12px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 13px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .meta .pip {
+        width: 4px; height: 4px; border-radius: 50%;
+        background: var(--muted);
+        opacity: 0.5;
+      }
+
+      /* ── Right: stylized inbox card ── */
+      .right {
+        position: relative;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+      }
+      .inbox {
+        width: 540px;
+        max-height: 540px;
+        background: var(--card);
+        color: var(--card-ink);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow:
+          0 1px 2px rgba(0,0,0,0.4),
+          0 36px 72px rgba(0,0,0,0.45),
+          0 12px 24px rgba(37,99,255,0.20);
+        position: relative;
+        transform: rotate(-1.2deg) translateY(-4px);
+      }
+      .inbox-head {
+        padding: 16px 18px;
+        border-bottom: 1px solid rgba(10,22,40,0.06);
+        display: flex; align-items: center; gap: 10px;
+        background: linear-gradient(180deg, #fafbff 0%, #fff 100%);
+      }
+      .inbox-head .label {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: -0.005em;
+      }
+      .inbox-head .badge {
+        margin-left: auto;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: rgba(37,99,255,0.10);
+        color: var(--primary);
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .inbox-head .pip-row { display: flex; gap: 5px; }
+      .inbox-head .pip-row span {
+        width: 9px; height: 9px; border-radius: 50%;
+      }
+      .inbox-head .pip-row .r { background: #ff5f57; }
+      .inbox-head .pip-row .y { background: #febc2e; }
+      .inbox-head .pip-row .g { background: #28c840; }
+
+      .row {
+        display: flex; align-items: flex-start;
+        gap: 12px;
+        padding: 14px 18px;
+        border-bottom: 1px solid rgba(10,22,40,0.05);
+        position: relative;
+      }
+      .row:last-child { border-bottom: none; }
+      .row.unread .from {
+        font-weight: 700;
+      }
+      .row.unread::before {
+        content: '';
+        position: absolute;
+        left: 6px; top: 50%;
+        transform: translateY(-50%);
+        width: 4px; height: 4px;
+        border-radius: 50%;
+        background: var(--primary);
+      }
+      .check {
+        width: 22px; height: 22px;
+        border-radius: 50%;
+        background: var(--success);
+        flex-shrink: 0;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 1px 2px rgba(52,211,153,0.4);
+      }
+      .check svg { width: 12px; height: 12px; stroke: #fff; }
+      .check.empty {
+        background: rgba(10,22,40,0.06);
+        box-shadow: none;
+      }
+      .row-body {
+        flex: 1; min-width: 0;
+      }
+      .from-line { display: flex; align-items: baseline; gap: 8px; }
+      .from {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: -0.005em;
+        color: var(--card-ink);
+      }
+      .row .time {
+        margin-left: auto;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        color: #8c95a8;
+        letter-spacing: 0.06em;
+      }
+      .subject {
+        font-size: 13px;
+        color: var(--card-ink);
+        margin-top: 2px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: 380px;
+      }
+      .subject .sub-tail { color: #8c95a8; }
+      .ai-tag {
+        display: inline-block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 9px;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 999px;
+        background: linear-gradient(120deg, #4E55F1, #9D3CFF);
+        color: #fff;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        vertical-align: 1px;
+      }
+
+      /* ── Floating provider icon chips ── */
+      .float-icon {
+        position: absolute;
+        background: #fff;
+        border-radius: 18px;
+        padding: 14px;
+        box-shadow:
+          0 1px 2px rgba(0,0,0,0.3),
+          0 14px 32px rgba(0,0,0,0.30),
+          0 6px 14px rgba(37,99,255,0.15);
+        display: flex; align-items: center; justify-content: center;
+        z-index: 5;
+      }
+      .float-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      .float-gmail {
+        top: 16px; right: -28px;
+        width: 96px; height: 96px;
+        transform: rotate(8deg);
+      }
+      .float-outlook {
+        bottom: 24px; left: -38px;
+        width: 86px; height: 86px;
+        transform: rotate(-6deg);
+        padding: 16px;
+      }
+      /* Subtle ring under each chip */
+      .float-icon::after {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        border-radius: 19px;
+        border: 1px solid rgba(255,255,255,0.5);
+        pointer-events: none;
+      }
+
+      /* ── Footer ── */
+      .footer {
+        position: absolute;
+        z-index: 2;
+        left: 64px; right: 64px;
+        bottom: 36px;
+        display: flex; align-items: center; justify-content: space-between;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(244,246,250,0.55);
+      }
+      .footer .lockup {
+        display: flex; align-items: center; gap: 12px;
+      }
+      .logo-chip {
+        width: 34px; height: 34px;
+        border-radius: 9px;
+        background: rgba(255,255,255,0.10);
+        border: 1px solid rgba(255,255,255,0.14);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .logo-chip img { width: 65%; height: 65%; object-fit: contain; }
+
+      /* Bottom-right duration badge — same flavor as the reference */
+      .duration {
+        position: absolute;
+        bottom: 28px; right: 28px;
+        font-family: 'Inter', sans-serif;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: #fff;
+        background: rgba(8, 14, 26, 0.7);
+        backdrop-filter: blur(8px);
+        padding: 6px 12px;
+        border-radius: 6px;
+        z-index: 10;
+        border: 1px solid rgba(255,255,255,0.10);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="thumb">
+      <div class="stage">
+        <!-- ── LEFT: title block ── -->
+        <div class="left">
+          <div class="eyebrow">
+            <span class="dot"></span>
+            Auto-reply · Email AI
+          </div>
+          <h1 class="title">Reply to<br />every email</h1>
+          <span class="pill"><em>in seconds</em></span>
+          <div class="meta">
+            <span>Gmail</span>
+            <span class="pip"></span>
+            <span>Outlook</span>
+            <span class="pip"></span>
+            <span>Yahoo</span>
+          </div>
+        </div>
+
+        <!-- ── RIGHT: inbox card + floating provider icons ── -->
+        <div class="right">
+          <div class="inbox">
+            <div class="inbox-head">
+              <div class="pip-row">
+                <span class="r"></span><span class="y"></span><span class="g"></span>
+              </div>
+              <span class="label">Inbox</span>
+              <span class="badge">240 replied</span>
+            </div>
+
+            <div class="row">
+              <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7" /></svg></span>
+              <div class="row-body">
+                <div class="from-line">
+                  <span class="from">Sarah Chen</span>
+                  <span class="ai-tag">AI</span>
+                  <span class="time">0.6s</span>
+                </div>
+                <div class="subject">Re: Order #34829 — Refund processed</div>
+              </div>
+            </div>
+
+            <div class="row">
+              <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7" /></svg></span>
+              <div class="row-body">
+                <div class="from-line">
+                  <span class="from">James Patel</span>
+                  <span class="ai-tag">AI</span>
+                  <span class="time">0.4s</span>
+                </div>
+                <div class="subject">Re: Where is my refund? <span class="sub-tail">— processed this morning…</span></div>
+              </div>
+            </div>
+
+            <div class="row unread">
+              <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7" /></svg></span>
+              <div class="row-body">
+                <div class="from-line">
+                  <span class="from">Priya Nair</span>
+                  <span class="ai-tag">AI</span>
+                  <span class="time">0.7s</span>
+                </div>
+                <div class="subject">Re: Cancellation request <span class="sub-tail">— no problem at all…</span></div>
+              </div>
+            </div>
+
+            <div class="row">
+              <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7" /></svg></span>
+              <div class="row-body">
+                <div class="from-line">
+                  <span class="from">Marco Diaz</span>
+                  <span class="ai-tag">AI</span>
+                  <span class="time">0.3s</span>
+                </div>
+                <div class="subject">Re: Update shipping address</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating provider icons -->
+          <div class="float-icon float-gmail">
+            <img src="/thumbnails/email-chatbot/icons/gmail.svg" alt="Gmail" />
+          </div>
+          <div class="float-icon float-outlook">
+            <img src="/thumbnails/email-chatbot/icons/microsoft-outlook.svg" alt="Outlook" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ── footer ── -->
+      <div class="footer">
+        <div class="lockup">
+          <span class="logo-chip">
+            <img src="/products/yourgpt/design-system/assets/logos/yourgpt-chatbot-logo.svg" alt="YourGPT" />
+          </span>
+          <span>YourGPT</span>
+        </div>
+        <span>yourgpt.ai</span>
+      </div>
+
+      <!-- Duration badge (YouTube style) -->
+      <div class="duration">0:42</div>
+    </div>
+      <script src="/thumbnails/_capture.js"></script>
+  </body>
+</html>

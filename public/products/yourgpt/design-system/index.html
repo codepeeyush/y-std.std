@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YourGPT — Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'Sk-Modernist';
+      src: url('assets/fonts/Sk-Modernist-Regular.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Sk-Modernist';
+      src: url('assets/fonts/Sk-Modernist-Bold.otf') format('opentype');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* ── Brand ── */
+      --brand:         hsl(219 98% 57%);
+      --brand-dark:    hsl(219 97% 51%);
+      --brand-subtle:  hsl(219 98% 96%);
+
+      /* ── Gradient ── */
+      --gradient-start: #4E55F1;
+      --gradient-end:   #9D3CFF;
+
+      /* ── Galaxy ── */
+      --galaxy-bg:      #081521;
+      --galaxy-primary: #7761FF;
+      --galaxy-dark:    #573FEC;
+
+      /* ── Surfaces (Light) ── */
+      --background: hsl(0 0% 100%);
+      --card:       hsl(0 0% 100%);
+      --content1:   hsl(0 0% 100%);
+      --content2:   hsl(0 0% 98%);
+      --content3:   hsl(0 0% 96%);
+      --secondary:  hsl(220 14.3% 95.9%);
+      --muted:      hsl(220 14.3% 95.9%);
+      --border:     hsl(220 13% 91%);
+      --input:      hsl(220 13% 91%);
+
+      /* ── Text (Light) ── */
+      --foreground:          hsl(224 71.4% 4.1%);
+      --muted-foreground:    hsl(220 8.9% 46.1%);
+      --secondary-foreground: hsl(220.9 39.3% 11%);
+
+      /* ── Primary ── */
+      --primary:            hsl(219 98% 57%);
+      --primary-dark:       hsl(219 97% 51%);
+      --primary-foreground: hsl(0 0% 100%);
+
+      /* ── Semantic ── */
+      --destructive:            hsl(0 84.2% 60.2%);
+      --destructive-foreground: hsl(210 20% 98%);
+      --ring: hsl(262.1 83.3% 57.8%);
+
+      /* ── Radius ── */
+      --radius:    0.5rem;
+      --radius-sm: 0.25rem;
+      --radius-md: 0.625rem;
+      --radius-lg: 0.75rem;
+      --radius-xl: 1rem;
+      --radius-2xl: 1.25rem;
+      --radius-full: 9999px;
+
+      /* ── Font ── */
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-display: 'Sk-Modernist', 'Inter', system-ui, sans-serif;
+      --font-mono: 'Geist Mono', 'Fira Code', monospace;
+
+      /* ── Navbar ── */
+      --navbar-height: 60px;
+      --nav-offset: 90px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: #f5f7fb;
+      color: var(--foreground);
+      line-height: 1.6;
+      padding: 48px 32px;
+      max-width: 1100px;
+      margin: 0 auto;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Page header ── */
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 64px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-header-left { display: flex; flex-direction: column; gap: 12px; }
+    .page-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand);
+      background: var(--brand-subtle);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      width: fit-content;
+    }
+    .page-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--foreground);
+    }
+    .page-subtitle {
+      font-size: 14px;
+      color: var(--muted-foreground);
+      max-width: 420px;
+    }
+
+    /* ── Section ── */
+    section { margin-bottom: 56px; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted-foreground);
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+    .section-desc {
+      font-size: 13px;
+      color: var(--muted-foreground);
+      margin-bottom: 20px;
+    }
+
+    /* ── Logo grid ── */
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .logo-card {
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .logo-card.dark-bg  { background: hsl(240 10% 3.9%); border-color: hsl(240 3.7% 15.9%); }
+    .logo-card.grad-bg  { background: linear-gradient(135deg, #4E55F1 0%, #9D3CFF 100%); border-color: transparent; }
+    .logo-card.galaxy-bg { background: #081521; border-color: rgba(255,255,255,0.08); }
+    .logo-card .label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted-foreground);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .logo-card.dark-bg .label,
+    .logo-card.grad-bg .label,
+    .logo-card.galaxy-bg .label { color: rgba(255,255,255,0.45); }
+
+    /* ── Color palette ── */
+    .palette-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    .swatch { display: flex; flex-direction: column; gap: 8px; min-width: 90px; }
+    .swatch-color {
+      height: 56px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .swatch-name  { font-size: 11px; font-weight: 600; color: var(--foreground); }
+    .swatch-value { font-family: var(--font-mono); font-size: 10px; color: var(--muted-foreground); }
+
+    /* ── Surfaces grid ── */
+    .surfaces-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .surface-card { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .surface-preview { height: 60px; border-bottom: 1px solid var(--border); }
+    .surface-info { padding: 12px; }
+    .surface-info .name { font-size: 12px; font-weight: 600; margin-bottom: 2px; }
+    .surface-info .var  { font-family: var(--font-mono); font-size: 10px; color: var(--muted-foreground); }
+    .surface-info .val  { font-family: var(--font-mono); font-size: 10px; color: var(--muted-foreground); margin-top: 2px; }
+
+    /* ── Dark strip ── */
+    .dark-strip {
+      background: hsl(240 10% 3.9%);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .dark-swatch { display: flex; flex-direction: column; gap: 8px; }
+    .dark-swatch-color { height: 48px; border-radius: var(--radius); border: 1px solid rgba(255,255,255,0.08); }
+    .dark-swatch-name  { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.8); }
+    .dark-swatch-value { font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,0.4); }
+
+    /* ── Galaxy strip ── */
+    .galaxy-strip {
+      background: #081521;
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    /* ── Typography ── */
+    .type-stack { display: flex; flex-direction: column; gap: 20px; }
+    .type-row {
+      display: flex;
+      align-items: baseline;
+      gap: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .type-row:last-child { border-bottom: none; }
+    .type-meta { min-width: 140px; flex-shrink: 0; }
+    .type-meta .type-label { font-size: 11px; font-weight: 600; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: 0.08em; }
+    .type-meta .type-spec  { font-family: var(--font-mono); font-size: 10px; color: var(--muted-foreground); margin-top: 4px; }
+    .type-sample { flex: 1; }
+
+    /* ── Radius ── */
+    .radius-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; }
+    .radius-item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .radius-box {
+      background: var(--brand-subtle);
+      border: 2px solid var(--brand);
+      width: 64px;
+      height: 64px;
+    }
+    .radius-item .r-label { font-size: 11px; font-weight: 600; text-align: center; }
+    .radius-item .r-val   { font-family: var(--font-mono); font-size: 10px; color: var(--muted-foreground); text-align: center; }
+
+    /* ── Token table ── */
+    .token-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .token-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted-foreground);
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .token-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .token-table tr:last-child td { border-bottom: none; }
+    .token-table .dot {
+      display: inline-block;
+      width: 20px; height: 20px;
+      border-radius: 4px;
+      border: 1px solid rgba(0,0,0,0.08);
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    .token-table code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: var(--muted);
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+    .table-wrap {
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    /* ── Gradient preview ── */
+    .gradient-preview {
+      height: 80px;
+      border-radius: var(--radius-lg);
+      margin-bottom: 12px;
+    }
+
+    /* ── Animation chip row ── */
+    .anim-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .anim-chip {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--background);
+      font-family: var(--font-mono);
+    }
+
+    /* ── Spacing scale ── */
+    .space-row { display: flex; flex-direction: column; gap: 8px; }
+    .space-item { display: flex; align-items: center; gap: 16px; }
+    .space-bar  { height: 20px; background: var(--brand); border-radius: 3px; opacity: 0.7; }
+    .space-label { font-family: var(--font-mono); font-size: 11px; color: var(--muted-foreground); min-width: 120px; }
+
+    code { font-family: var(--font-mono); }
+  </style>
+</head>
+<body>
+
+  <!-- ── Page Header -->
+  <header class="page-header">
+    <div class="page-header-left">
+      <span class="page-badge">Design System</span>
+      <h1 class="page-title">YourGPT Website</h1>
+      <p class="page-subtitle">Colors, surfaces, typography, gradients, and tokens for yourgpt.ai — the marketing website.</p>
+    </div>
+    <img src="assets/logos/yourgpt-logo.png" alt="YourGPT" style="height:36px;width:auto;flex-shrink:0;object-fit:contain;" />
+  </header>
+
+
+  <!-- ── 01. Logo -->
+  <section>
+    <p class="section-label">01 — Logo</p>
+    <h2 class="section-title">Logo</h2>
+    <p class="section-desc">The YourGPT wordmark across all surface contexts.</p>
+
+    <div class="logo-grid">
+      <div class="logo-card">
+        <span class="label">On White</span>
+        <img src="assets/logos/yourgpt-logo.png" alt="YourGPT" style="height:32px;width:auto;" />
+      </div>
+      <div class="logo-card dark-bg">
+        <span class="label">On Dark</span>
+        <img src="assets/logos/yourgpt-logo.png" alt="YourGPT" style="height:32px;width:auto;filter:invert(1) brightness(2);" />
+      </div>
+      <div class="logo-card grad-bg">
+        <span class="label">On Gradient</span>
+        <img src="assets/logos/yourgpt-logo.png" alt="YourGPT" style="height:32px;width:auto;filter:invert(1) brightness(2);" />
+      </div>
+      <div class="logo-card galaxy-bg">
+        <span class="label">On Galaxy</span>
+        <img src="assets/logos/yourgpt-logo.png" alt="YourGPT" style="height:32px;width:auto;filter:invert(1) brightness(2);" />
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 02. Chatbot Product -->
+  <section>
+    <p class="section-label">02 — Chatbot Product</p>
+    <h2 class="section-title">YourGPT Chatbot</h2>
+    <p class="section-desc">The main product — AI chatbot builder. Has its own robot icon identity at <code>#4E55F1</code>, consistent with the primary gradient start color.</p>
+
+    <!-- Logo grid -->
+    <div class="logo-grid" style="margin-bottom:24px;">
+
+      <!-- Icon only on white -->
+      <div class="logo-card" style="align-items:center;">
+        <span class="label">Icon Mark</span>
+        <svg width="56" height="56" viewBox="0 0 93 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4.77645 39.7653H6.52181V60.0276H4.77645C2.14252 60.0276 0 57.8851 0 55.2501V44.5428C0 41.9078 2.14252 39.7653 4.77645 39.7653ZM92.5191 44.5428V55.2501C92.5191 57.8851 90.3766 60.0276 87.7427 60.0276H85.9973V39.7653H87.7427C90.3766 39.7653 92.5191 41.9078 92.5191 44.5428ZM82.6008 41.3168V31.4324C82.6008 24.6109 77.0513 19.0613 70.2297 19.0613H63.6327L63.7513 18.6409C64.069 17.5151 63.8466 16.3342 63.1413 15.4011C62.4349 14.4681 61.3578 13.9322 60.1875 13.9322H47.5876V10.7666C49.8488 10.0835 51.4999 7.98123 51.4999 5.4998C51.4999 2.46766 49.0322 0 45.999 0C42.9658 0 40.4982 2.46766 40.4982 5.4998C40.4982 7.98123 42.1493 10.0835 44.4104 10.7666V13.9322H32.4735C31.3149 13.9322 30.2452 14.4596 29.5388 15.3778C28.8324 16.2961 28.5983 17.4642 28.8949 18.5826L29.022 19.0613H22.2905C15.4689 19.0613 9.91934 24.6109 9.91934 31.4324V41.3168H15.7453V44.4941H9.91934V48.2538H15.7453V51.431H9.91934V55.1908H15.7453V58.368H9.91934V63.531C9.91934 70.3526 15.4689 75.9022 22.2905 75.9022H29.8639V86.6137C29.8639 87.0479 30.1033 87.4398 30.4899 87.6378C30.6561 87.7225 30.8362 87.7649 31.0141 87.7649C31.2407 87.7649 31.4653 87.6971 31.6601 87.5647L49.0619 76.0292L70.2297 75.9022C77.0513 75.9022 82.6008 70.3526 82.6008 63.531V58.368H76.5143V55.1908H82.6008V51.431H76.5143V48.2538H82.6008V44.4941H76.5143V41.3168H82.6008ZM32.0573 17.3149C32.1166 17.2386 32.249 17.1094 32.4735 17.1094H60.1875C60.4152 17.1094 60.5476 17.2408 60.6069 17.3181C60.6662 17.3954 60.7552 17.5585 60.6938 17.7767L59.2915 22.749C59.261 22.8596 59.1949 22.957 59.1033 23.0261C59.0118 23.0953 58.9 23.1323 58.7853 23.1314H33.791C33.5527 23.1314 33.343 22.9704 33.2826 22.7416L31.9662 17.7682C31.908 17.5521 31.998 17.3912 32.0573 17.3149ZM25.7378 39.2432C25.7378 35.4654 28.8006 32.4036 32.5784 32.4036C36.3561 32.4036 39.419 35.4654 39.419 39.2432C39.419 43.0209 36.3561 46.0837 32.5784 46.0837C28.8006 46.0837 25.7378 43.0209 25.7378 39.2432ZM45.999 65.9468C39.4084 65.9468 33.7635 61.4807 32.6101 55.4619H59.3879C58.2346 61.4807 52.5907 65.9468 45.999 65.9468ZM60.0128 46.0837C56.235 46.0837 53.1722 43.0209 53.1722 39.2432C53.1722 35.4654 56.235 32.4036 60.0128 32.4036C63.7905 32.4036 66.8523 35.4654 66.8523 39.2432C66.8523 43.0209 63.7905 46.0837 60.0128 46.0837Z" fill="#4E55F1"/>
+          <circle cx="32.58" cy="39.51" r="1.89" fill="#4E55F1"/>
+          <circle cx="60.01" cy="39.24" r="1.89" fill="#4E55F1"/>
+        </svg>
+      </div>
+
+      <!-- Nav wordmark on white -->
+      <div class="logo-card">
+        <span class="label">Nav Wordmark</span>
+        <svg width="110" height="35" viewBox="0 0 110 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50.064 23.24C48.912 23.24 47.9173 22.9893 47.08 22.488C46.248 21.9867 45.6053 21.2853 45.152 20.384C44.704 19.4827 44.48 18.4347 44.48 17.24C44.48 16.0453 44.704 14.9973 45.152 14.096C45.6053 13.1947 46.248 12.4933 47.08 11.992C47.9173 11.4907 48.912 11.24 50.064 11.24C51.3867 11.24 52.496 11.568 53.392 12.224C54.2933 12.88 54.928 13.768 55.296 14.888L53.104 15.496C52.8907 14.7973 52.5307 14.256 52.024 13.872C51.5173 13.4827 50.864 13.288 50.064 13.288C49.3333 13.288 48.7227 13.4507 48.232 13.776C47.7467 14.1013 47.3813 14.56 47.136 15.152C46.8907 15.744 46.768 16.44 46.768 17.24C46.768 18.04 46.8907 18.736 47.136 19.328C47.3813 19.92 47.7467 20.3787 48.232 20.704C48.7227 21.0293 49.3333 21.192 50.064 21.192C50.864 21.192 51.5173 20.9973 52.024 20.608C52.5307 20.2187 52.8907 19.6773 53.104 18.984L55.296 19.592C54.928 20.712 54.2933 21.6 53.392 22.256C52.496 22.912 51.3867 23.24 50.064 23.24ZM62.9455 23V18.92C62.9455 18.7227 62.9348 18.472 62.9135 18.168C62.8922 17.8587 62.8255 17.5493 62.7135 17.24C62.6015 16.9307 62.4175 16.672 62.1615 16.464C61.9108 16.256 61.5535 16.152 61.0895 16.152C60.9028 16.152 60.7028 16.1813 60.4895 16.24C60.2762 16.2987 60.0762 16.4133 59.8895 16.584C59.7028 16.7493 59.5482 16.9947 59.4255 17.32C59.3082 17.6453 59.2495 18.0773 59.2495 18.616L58.0015 18.024C58.0015 17.3413 58.1402 16.7013 58.4175 16.104C58.6948 15.5067 59.1108 15.024 59.6655 14.656C60.2255 14.288 60.9295 14.104 61.7775 14.104C62.4548 14.104 63.0068 14.2187 63.4335 14.448C63.8602 14.6773 64.1908 14.968 64.4255 15.32C64.6655 15.672 64.8362 16.04 64.9375 16.424C65.0388 16.8027 65.1002 17.1493 65.1215 17.464C65.1428 17.7787 65.1535 18.008 65.1535 18.152V23H62.9455ZM57.0415 23V11.48H58.9775V17.4H59.2495V23H57.0415ZM69.6294 23.24C69.0107 23.24 68.4854 23.1227 68.0534 22.888C67.6267 22.648 67.3014 22.3307 67.0774 21.936C66.8587 21.536 66.7494 21.096 66.7494 20.616C66.7494 20.216 66.8107 19.8507 66.9334 19.52C67.056 19.1893 67.2534 18.8987 67.5254 18.648C67.8027 18.392 68.1734 18.1787 68.6374 18.008C68.9574 17.8907 69.3387 17.7867 69.7814 17.696C70.224 17.6053 70.7254 17.52 71.2854 17.44C71.8454 17.3547 72.4614 17.2613 73.1334 17.16L72.3494 17.592C72.3494 17.08 72.2267 16.704 71.9814 16.464C71.736 16.224 71.3254 16.104 70.7494 16.104C70.4294 16.104 70.096 16.1813 69.7494 16.336C69.4027 16.4907 69.16 16.7653 69.0214 17.16L67.0534 16.536C67.272 15.8213 67.6827 15.24 68.2854 14.792C68.888 14.344 69.7094 14.12 70.7494 14.12C71.512 14.12 72.1894 14.2373 72.7814 14.472C73.3734 14.7067 73.8214 15.112 74.1254 15.688C74.296 16.008 74.3974 16.328 74.4294 16.648C74.4614 16.968 74.4774 17.3253 74.4774 17.72V23H72.5734V21.224L72.8454 21.592C72.424 22.1733 71.968 22.5947 71.4774 22.856C70.992 23.112 70.376 23.24 69.6294 23.24ZM70.0934 21.528C70.4934 21.528 70.8294 21.4587 71.1014 21.32C71.3787 21.176 71.5974 21.0133 71.7574 20.832C71.9227 20.6507 72.0347 20.4987 72.0934 20.376C72.2054 20.1413 72.2694 19.8693 72.2854 19.56C72.3067 19.2453 72.3174 18.984 72.3174 18.776L72.9574 18.936C72.312 19.0427 71.7894 19.1333 71.3894 19.208C70.9894 19.2773 70.6667 19.3413 70.4214 19.4C70.176 19.4587 69.96 19.5227 69.7734 19.592C69.56 19.6773 69.3867 19.7707 69.2534 19.872C69.1254 19.968 69.0294 20.0747 68.9654 20.192C68.9067 20.3093 68.8774 20.44 68.8774 20.584C68.8774 20.7813 68.9254 20.952 69.0214 21.096C69.1227 21.2347 69.264 21.3413 69.4454 21.416C69.6267 21.4907 69.8427 21.528 70.0934 21.528ZM81.7415 23C81.1442 23.112 80.5575 23.16 79.9815 23.144C79.4108 23.1333 78.8988 23.0347 78.4455 22.848C77.9975 22.656 77.6562 22.3493 77.4215 21.928C77.2082 21.5333 77.0962 21.1333 77.0855 20.728C77.0748 20.3173 77.0695 19.8533 77.0695 19.336V11.96H79.2455V19.208C79.2455 19.544 79.2482 19.848 79.2535 20.12C79.2642 20.3867 79.3202 20.6 79.4215 20.76C79.6135 21.064 79.9202 21.2293 80.3415 21.256C80.7628 21.2827 81.2295 21.2613 81.7415 21.192V23ZM75.5975 16.04V14.36H81.7415V16.04H75.5975ZM87.9069 23.24C87.0482 23.24 86.3309 23.04 85.7549 22.64C85.1789 22.24 84.7442 21.696 84.4509 21.008C84.1629 20.32 84.0189 19.544 84.0189 18.68C84.0189 17.816 84.1629 17.04 84.4509 16.352C84.7389 15.664 85.1629 15.12 85.7229 14.72C86.2829 14.32 86.9735 14.12 87.7949 14.12C88.6215 14.12 89.3415 14.3173 89.9549 14.712C90.5682 15.1067 91.0429 15.648 91.3789 16.336C91.7202 17.0187 91.8909 17.8 91.8909 18.68C91.8909 19.544 91.7229 20.32 91.3869 21.008C91.0562 21.696 90.5922 22.24 89.9949 22.64C89.3975 23.04 88.7015 23.24 87.9069 23.24ZM83.6509 23V11.48H85.8429V17.08H85.5709V23H83.6509ZM87.5549 21.304C88.0242 21.304 88.4082 21.1867 88.7069 20.952C89.0055 20.7173 89.2269 20.4027 89.3709 20.008C89.5149 19.608 89.5869 19.1653 89.5869 18.68C89.5869 18.2 89.5122 17.7627 89.3629 17.368C89.2135 16.968 88.9815 16.6507 88.6669 16.416C88.3575 16.176 87.9602 16.056 87.4749 16.056C87.0215 16.056 86.6535 16.1653 86.3709 16.384C86.0935 16.6027 85.8909 16.9093 85.7629 17.304C85.6349 17.6987 85.5709 18.1573 85.5709 18.68C85.5709 19.2027 85.6349 19.6613 85.7629 20.056C85.8909 20.4507 86.0989 20.7573 86.3869 20.976C86.6802 21.1947 87.0695 21.304 87.5549 21.304ZM97.5393 23.24C96.6699 23.24 95.9073 23.0453 95.2513 22.656C94.5953 22.2667 94.0833 21.7307 93.7153 21.048C93.3526 20.36 93.1713 19.5707 93.1713 18.68C93.1713 17.7787 93.3579 16.9867 93.7313 16.304C94.1046 15.616 94.6193 15.08 95.2753 14.696C95.9313 14.312 96.6859 14.12 97.5393 14.12C98.4086 14.12 99.1713 14.3147 99.8273 14.704C100.489 15.0933 101.003 15.632 101.371 16.32C101.739 17.0027 101.923 17.7893 101.923 18.68C101.923 19.576 101.737 20.368 101.363 21.056C100.995 21.7387 100.481 22.2747 99.8193 22.664C99.1633 23.048 98.4033 23.24 97.5393 23.24ZM97.5393 21.208C98.2379 21.208 98.7579 20.9733 99.0993 20.504C99.4459 20.0293 99.6193 19.4213 99.6193 18.68C99.6193 17.912 99.4433 17.2987 99.0913 16.84C98.7446 16.3813 98.2273 16.152 97.5393 16.152C97.0646 16.152 96.6753 16.2587 96.3713 16.472C96.0673 16.6853 95.8406 16.9813 95.6913 17.36C95.5473 17.7387 95.4753 18.1787 95.4753 18.68C95.4753 19.4533 95.6486 20.0693 95.9953 20.528C96.3473 20.9813 96.8619 21.208 97.5393 21.208ZM108.867 23C108.269 23.112 107.683 23.16 107.107 23.144C106.536 23.1333 106.024 23.0347 105.571 22.848C105.123 22.656 104.781 22.3493 104.547 21.928C104.333 21.5333 104.221 21.1333 104.211 20.728C104.2 20.3173 104.195 19.8533 104.195 19.336V11.96H106.371V19.208C106.371 19.544 106.373 19.848 106.379 20.12C106.389 20.3867 106.445 20.6 106.547 20.76C106.739 21.064 107.045 21.2293 107.467 21.256C107.888 21.2827 108.355 21.2613 108.867 21.192V23ZM102.723 16.04V14.36H108.867V16.04H102.723Z" fill="currentColor"/>
+          <path d="M1.87488 15.6089H2.55998V23.5624H1.87488C0.840994 23.5624 0 22.7214 0 21.6871V17.4842C0 16.4499 0.840994 15.6089 1.87488 15.6089ZM36.3161 17.4842V21.6871C36.3161 22.7214 35.4751 23.5624 34.4412 23.5624H33.7561V15.6089H34.4412C35.4751 15.6089 36.3161 16.4499 36.3161 17.4842ZM32.4229 16.2179V12.338C32.4229 9.66041 30.2446 7.48206 27.567 7.48206H24.9775L25.024 7.31702C25.1487 6.87511 25.0614 6.41159 24.7846 6.04534C24.5073 5.6791 24.0845 5.46875 23.6251 5.46875H18.6794V4.22617C19.5669 3.95803 20.215 3.13284 20.215 2.15881C20.215 0.968618 19.2464 0 18.0558 0C16.8652 0 15.8966 0.968618 15.8966 2.15881C15.8966 3.13284 16.5447 3.95803 17.4322 4.22617V5.46875H12.7467C12.2919 5.46875 11.872 5.67577 11.5947 6.0362C11.3175 6.39662 11.2256 6.85516 11.342 7.29415L11.3919 7.48206H8.74958C6.07195 7.48206 3.8936 9.66041 3.8936 12.338V16.2179H6.18045V17.4651H3.8936V18.9409H6.18045V20.188H3.8936V21.6638H6.18045V22.9109H3.8936V24.9376C3.8936 27.6152 6.07195 29.7935 8.74958 29.7935H11.7224V33.9981C11.7224 34.1685 11.8163 34.3224 11.9681 34.4001C12.0333 34.4333 12.104 34.45 12.1738 34.45C12.2628 34.45 12.3509 34.4234 12.4274 34.3714L19.258 29.8434L27.567 29.7935C30.2446 29.7935 32.4229 27.6152 32.4229 24.9376V22.9109H30.0338V21.6638H32.4229V20.188H30.0338V18.9409H32.4229V17.4651H30.0338V16.2179H32.4229ZM12.5833 6.79654C12.6066 6.76661 12.6586 6.71589 12.7467 6.71589H23.6251C23.7145 6.71589 23.7665 6.76744 23.7898 6.79779C23.813 6.82814 23.848 6.89216 23.8239 6.9778L23.2734 8.92958C23.2615 8.97298 23.2355 9.01122 23.1996 9.03835C23.1636 9.06549 23.1198 9.08001 23.0747 9.07966H13.2638C13.1703 9.07966 13.088 9.01647 13.0643 8.92667L12.5476 6.97447C12.5247 6.88966 12.56 6.82647 12.5833 6.79654ZM10.1027 15.4039C10.1027 13.9211 11.305 12.7192 12.7878 12.7192C14.2707 12.7192 15.473 13.9211 15.473 15.4039C15.473 16.8868 14.2707 18.0891 12.7878 18.0891C11.305 18.0891 10.1027 16.8868 10.1027 15.4039ZM18.0558 25.8858C15.4688 25.8858 13.253 24.1327 12.8003 21.7702H23.3113C22.8586 24.1327 20.6432 25.8858 18.0558 25.8858ZM23.5566 18.0891C22.0737 18.0891 20.8714 16.8868 20.8714 15.4039C20.8714 13.9211 22.0737 12.7192 23.5566 12.7192C25.0394 12.7192 26.2412 13.9211 26.2412 15.4039C26.2412 16.8868 25.0394 18.0891 23.5566 18.0891Z" fill="#4E55F1"/>
+          <circle cx="12.79" cy="15.51" r="0.75" fill="#4E55F1"/>
+          <circle cx="23.56" cy="15.40" r="0.75" fill="#4E55F1"/>
+        </svg>
+      </div>
+
+      <!-- YourGPT Chatbot product lockup -->
+      <div class="logo-card">
+        <span class="label">Product Lockup</span>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="assets/logos/yourgpt-logo.svg" alt="YourGPT" style="height:22px;width:auto;" />
+          <span style="width:1px;height:20px;background:var(--border);display:inline-block;"></span>
+          <span style="font-size:14px;font-weight:600;color:var(--foreground);letter-spacing:-0.01em;">Chatbot</span>
+        </div>
+      </div>
+
+      <!-- Chatbot blue logo (yourgpt-chatbot-logo.svg) -->
+      <div class="logo-card">
+        <span class="label">Chatbot Logo (Blue)</span>
+        <img src="assets/logos/yourgpt-chatbot-logo.svg" alt="YourGPT Chatbot" style="height:28px;width:auto;" />
+      </div>
+
+      <!-- Icon on dark -->
+      <div class="logo-card dark-bg" style="align-items:center;">
+        <span class="label">Icon on Dark</span>
+        <svg width="56" height="56" viewBox="0 0 93 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4.77645 39.7653H6.52181V60.0276H4.77645C2.14252 60.0276 0 57.8851 0 55.2501V44.5428C0 41.9078 2.14252 39.7653 4.77645 39.7653ZM92.5191 44.5428V55.2501C92.5191 57.8851 90.3766 60.0276 87.7427 60.0276H85.9973V39.7653H87.7427C90.3766 39.7653 92.5191 41.9078 92.5191 44.5428ZM82.6008 41.3168V31.4324C82.6008 24.6109 77.0513 19.0613 70.2297 19.0613H63.6327L63.7513 18.6409C64.069 17.5151 63.8466 16.3342 63.1413 15.4011C62.4349 14.4681 61.3578 13.9322 60.1875 13.9322H47.5876V10.7666C49.8488 10.0835 51.4999 7.98123 51.4999 5.4998C51.4999 2.46766 49.0322 0 45.999 0C42.9658 0 40.4982 2.46766 40.4982 5.4998C40.4982 7.98123 42.1493 10.0835 44.4104 10.7666V13.9322H32.4735C31.3149 13.9322 30.2452 14.4596 29.5388 15.3778C28.8324 16.2961 28.5983 17.4642 28.8949 18.5826L29.022 19.0613H22.2905C15.4689 19.0613 9.91934 24.6109 9.91934 31.4324V41.3168H15.7453V44.4941H9.91934V48.2538H15.7453V51.431H9.91934V55.1908H15.7453V58.368H9.91934V63.531C9.91934 70.3526 15.4689 75.9022 22.2905 75.9022H29.8639V86.6137C29.8639 87.0479 30.1033 87.4398 30.4899 87.6378C30.6561 87.7225 30.8362 87.7649 31.0141 87.7649C31.2407 87.7649 31.4653 87.6971 31.6601 87.5647L49.0619 76.0292L70.2297 75.9022C77.0513 75.9022 82.6008 70.3526 82.6008 63.531V58.368H76.5143V55.1908H82.6008V51.431H76.5143V48.2538H82.6008V44.4941H76.5143V41.3168H82.6008ZM32.0573 17.3149C32.1166 17.2386 32.249 17.1094 32.4735 17.1094H60.1875C60.4152 17.1094 60.5476 17.2408 60.6069 17.3181C60.6662 17.3954 60.7552 17.5585 60.6938 17.7767L59.2915 22.749C59.261 22.8596 59.1949 22.957 59.1033 23.0261C59.0118 23.0953 58.9 23.1323 58.7853 23.1314H33.791C33.5527 23.1314 33.343 22.9704 33.2826 22.7416L31.9662 17.7682C31.908 17.5521 31.998 17.3912 32.0573 17.3149ZM25.7378 39.2432C25.7378 35.4654 28.8006 32.4036 32.5784 32.4036C36.3561 32.4036 39.419 35.4654 39.419 39.2432C39.419 43.0209 36.3561 46.0837 32.5784 46.0837C28.8006 46.0837 25.7378 43.0209 25.7378 39.2432ZM45.999 65.9468C39.4084 65.9468 33.7635 61.4807 32.6101 55.4619H59.3879C58.2346 61.4807 52.5907 65.9468 45.999 65.9468ZM60.0128 46.0837C56.235 46.0837 53.1722 43.0209 53.1722 39.2432C53.1722 35.4654 56.235 32.4036 60.0128 32.4036C63.7905 32.4036 66.8523 35.4654 66.8523 39.2432C66.8523 43.0209 63.7905 46.0837 60.0128 46.0837Z" fill="#7B84FF"/>
+          <circle cx="32.58" cy="39.51" r="1.89" fill="#7B84FF"/>
+          <circle cx="60.01" cy="39.24" r="1.89" fill="#7B84FF"/>
+        </svg>
+      </div>
+
+      <!-- Icon on gradient -->
+      <div class="logo-card grad-bg" style="align-items:center;">
+        <span class="label">Icon on Gradient</span>
+        <svg width="56" height="56" viewBox="0 0 93 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4.77645 39.7653H6.52181V60.0276H4.77645C2.14252 60.0276 0 57.8851 0 55.2501V44.5428C0 41.9078 2.14252 39.7653 4.77645 39.7653ZM92.5191 44.5428V55.2501C92.5191 57.8851 90.3766 60.0276 87.7427 60.0276H85.9973V39.7653H87.7427C90.3766 39.7653 92.5191 41.9078 92.5191 44.5428ZM82.6008 41.3168V31.4324C82.6008 24.6109 77.0513 19.0613 70.2297 19.0613H63.6327L63.7513 18.6409C64.069 17.5151 63.8466 16.3342 63.1413 15.4011C62.4349 14.4681 61.3578 13.9322 60.1875 13.9322H47.5876V10.7666C49.8488 10.0835 51.4999 7.98123 51.4999 5.4998C51.4999 2.46766 49.0322 0 45.999 0C42.9658 0 40.4982 2.46766 40.4982 5.4998C40.4982 7.98123 42.1493 10.0835 44.4104 10.7666V13.9322H32.4735C31.3149 13.9322 30.2452 14.4596 29.5388 15.3778C28.8324 16.2961 28.5983 17.4642 28.8949 18.5826L29.022 19.0613H22.2905C15.4689 19.0613 9.91934 24.6109 9.91934 31.4324V41.3168H15.7453V44.4941H9.91934V48.2538H15.7453V51.431H9.91934V55.1908H15.7453V58.368H9.91934V63.531C9.91934 70.3526 15.4689 75.9022 22.2905 75.9022H29.8639V86.6137C29.8639 87.0479 30.1033 87.4398 30.4899 87.6378C30.6561 87.7225 30.8362 87.7649 31.0141 87.7649C31.2407 87.7649 31.4653 87.6971 31.6601 87.5647L49.0619 76.0292L70.2297 75.9022C77.0513 75.9022 82.6008 70.3526 82.6008 63.531V58.368H76.5143V55.1908H82.6008V51.431H76.5143V48.2538H82.6008V44.4941H76.5143V41.3168H82.6008ZM32.0573 17.3149C32.1166 17.2386 32.249 17.1094 32.4735 17.1094H60.1875C60.4152 17.1094 60.5476 17.2408 60.6069 17.3181C60.6662 17.3954 60.7552 17.5585 60.6938 17.7767L59.2915 22.749C59.261 22.8596 59.1949 22.957 59.1033 23.0261C59.0118 23.0953 58.9 23.1323 58.7853 23.1314H33.791C33.5527 23.1314 33.343 22.9704 33.2826 22.7416L31.9662 17.7682C31.908 17.5521 31.998 17.3912 32.0573 17.3149ZM25.7378 39.2432C25.7378 35.4654 28.8006 32.4036 32.5784 32.4036C36.3561 32.4036 39.419 35.4654 39.419 39.2432C39.419 43.0209 36.3561 46.0837 32.5784 46.0837C28.8006 46.0837 25.7378 43.0209 25.7378 39.2432ZM45.999 65.9468C39.4084 65.9468 33.7635 61.4807 32.6101 55.4619H59.3879C58.2346 61.4807 52.5907 65.9468 45.999 65.9468ZM60.0128 46.0837C56.235 46.0837 53.1722 43.0209 53.1722 39.2432C53.1722 35.4654 56.235 32.4036 60.0128 32.4036C63.7905 32.4036 66.8523 35.4654 66.8523 39.2432C66.8523 43.0209 63.7905 46.0837 60.0128 46.0837Z" fill="rgba(255,255,255,0.9)"/>
+          <circle cx="32.58" cy="39.51" r="1.89" fill="rgba(255,255,255,0.9)"/>
+          <circle cx="60.01" cy="39.24" r="1.89" fill="rgba(255,255,255,0.9)"/>
+        </svg>
+      </div>
+
+      <!-- Mini icon sizes -->
+      <div class="logo-card">
+        <span class="label">Mini Icons</span>
+        <div style="display:flex;gap:16px;align-items:center;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+            <img src="assets/logos/mini-chatbot-logo-blue.svg" style="width:32px;height:32px;" />
+            <span style="font-size:10px;font-family:var(--font-mono);color:var(--muted-foreground);">blue</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+            <img src="assets/logos/mini-chatbot-logo-dark.svg" style="width:32px;height:32px;" />
+            <span style="font-size:10px;font-family:var(--font-mono);color:var(--muted-foreground);">dark</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chatbot brand colors -->
+    <div class="palette-row">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#3A44CC;"></div>
+        <div class="swatch-name">Bot Dark</div>
+        <div class="swatch-value">#3A44CC</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#4E55F1;"></div>
+        <div class="swatch-name">Bot Primary</div>
+        <div class="swatch-value">#4E55F1<br>= gradient start</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#215FFF;"></div>
+        <div class="swatch-name">Bot Blue Alt</div>
+        <div class="swatch-value">#215FFF<br>full wordmark</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#246FFD;"></div>
+        <div class="swatch-name">Bot Blue Mini</div>
+        <div class="swatch-value">#246FFD<br>mini icon</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#7B84FF;"></div>
+        <div class="swatch-name">Bot Light</div>
+        <div class="swatch-value">#7B84FF<br>on dark bg</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#EEF0FF; border:1px solid #ddd;"></div>
+        <div class="swatch-name">Bot Subtle</div>
+        <div class="swatch-value">#EEF0FF</div>
+      </div>
+    </div>
+
+    <!-- Icon anatomy note -->
+    <div style="background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 24px;margin-top:8px;">
+      <p style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted-foreground);margin-bottom:12px;">Icon Anatomy</p>
+      <div style="display:flex;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--muted-foreground);line-height:1.7;">
+        <span>🤖 <strong style="color:var(--foreground);">Robot head</strong> — rounded rectangle body with ears (side handles)</span>
+        <span>👁 <strong style="color:var(--foreground);">Two eye dots</strong> — circular pupils inside eye sockets</span>
+        <span>😊 <strong style="color:var(--foreground);">Smile arc</strong> — lower face curve</span>
+        <span>📡 <strong style="color:var(--foreground);">Antenna</strong> — top center stem with cap dot</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 03. Brand Colors -->
+  <section>
+    <p class="section-label">03 — Brand</p>
+    <h2 class="section-title">Brand Colors</h2>
+    <p class="section-desc">Core blue brand palette. Primary is <code>hsl(219 98% 57%)</code> — a vivid electric blue.</p>
+
+    <div class="palette-row">
+      <div class="swatch">
+        <div class="swatch-color" style="background:hsl(219 97% 40%);"></div>
+        <div class="swatch-name">Primary Darker</div>
+        <div class="swatch-value">hsl(219 97% 40%)</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:hsl(219 97% 51%);"></div>
+        <div class="swatch-name">Primary Dark</div>
+        <div class="swatch-value">hsl(219 97% 51%)<br>--primary-dark</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:hsl(219 98% 57%);"></div>
+        <div class="swatch-name">Primary</div>
+        <div class="swatch-value">hsl(219 98% 57%)<br>--primary</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:hsl(219 98% 68%);"></div>
+        <div class="swatch-name">Primary Light</div>
+        <div class="swatch-value">hsl(219 98% 68%)</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:hsl(219 98% 80%);"></div>
+        <div class="swatch-name">Primary Pale</div>
+        <div class="swatch-value">hsl(219 98% 80%)</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:hsl(219 98% 96%); border:1px solid #ddd;"></div>
+        <div class="swatch-name">Primary Subtle</div>
+        <div class="swatch-value">hsl(219 98% 96%)</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 03. Gradients -->
+  <section>
+    <p class="section-label">04 — Gradients</p>
+    <h2 class="section-title">Gradients</h2>
+    <p class="section-desc">Primary gradient runs blue → purple. Galaxy gradient is for the dark hero theme.</p>
+
+    <div class="gradient-preview" style="background:linear-gradient(180deg, #4E55F1 0%, #9D3CFF 100%);"></div>
+    <p style="font-size:12px;font-family:var(--font-mono);color:var(--muted-foreground);margin-bottom:24px;">
+      --primary-gradient · linear-gradient(180deg, #4E55F1 0%, #9D3CFF 100%)
+    </p>
+
+    <div class="gradient-preview" style="background:linear-gradient(135deg, #4E55F1 0%, #9D3CFF 100%);"></div>
+    <p style="font-size:12px;font-family:var(--font-mono);color:var(--muted-foreground);margin-bottom:24px;">
+      .bg-gradient · linear-gradient(135deg, #4E55F1 0%, #9D3CFF 100%)
+    </p>
+
+    <div class="palette-row">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#4E55F1;"></div>
+        <div class="swatch-name">Gradient Start</div>
+        <div class="swatch-value">#4E55F1<br>primaryGradient</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#9D3CFF;"></div>
+        <div class="swatch-name">Gradient End</div>
+        <div class="swatch-value">#9D3CFF<br>secondaryGradient</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 04. Galaxy Theme -->
+  <section>
+    <p class="section-label">05 — Galaxy</p>
+    <h2 class="section-title">Galaxy Theme</h2>
+    <p class="section-desc">Used on the hero / landing sections with the dark space aesthetic. Activated via <code>.galaxy</code> or <code>.transparent</code> on the navbar.</p>
+
+    <div class="galaxy-strip" style="margin-bottom:20px;">
+      <div class="dark-swatch">
+        <div class="dark-swatch-color" style="background:#081521;"></div>
+        <div class="dark-swatch-name">Galaxy BG</div>
+        <div class="dark-swatch-value">#081521<br>galaxyBg</div>
+      </div>
+      <div class="dark-swatch">
+        <div class="dark-swatch-color" style="background:#7761FF;"></div>
+        <div class="dark-swatch-name">Galaxy Primary</div>
+        <div class="dark-swatch-value">#7761FF<br>galaxyPrimary</div>
+      </div>
+      <div class="dark-swatch">
+        <div class="dark-swatch-color" style="background:#573FEC;"></div>
+        <div class="dark-swatch-name">Galaxy Primary Dark</div>
+        <div class="dark-swatch-value">#573FEC<br>galaxyPrimaryDark</div>
+      </div>
+      <div class="dark-swatch">
+        <div class="dark-swatch-color" style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.15);"></div>
+        <div class="dark-swatch-name">Galaxy Surface</div>
+        <div class="dark-swatch-value">rgba(255,255,255,0.1)</div>
+      </div>
+      <div class="dark-swatch">
+        <div class="dark-swatch-color" style="background:rgba(255,255,255,0.06);"></div>
+        <div class="dark-swatch-name">Galaxy Border</div>
+        <div class="dark-swatch-value">rgba(255,255,255,0.06)</div>
+      </div>
+    </div>
+
+    <!-- Galaxy signup button -->
+    <div style="background:#081521;padding:20px 24px;border-radius:var(--radius-lg);display:flex;gap:12px;align-items:center;">
+      <button style="background:linear-gradient(180deg,#755fff,#4731ce);color:white;border:none;padding:8px 20px;border-radius:6px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;box-shadow:0 4px 4px 0 #9686F5 inset;">Sign up free</button>
+      <button style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.6);border:none;padding:8px 20px;border-radius:6px;font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;">Log in</button>
+      <span style="color:rgba(255,255,255,0.3);font-size:12px;">← Galaxy nav button styles</span>
+    </div>
+  </section>
+
+
+  <!-- ── 05. Light Mode Surfaces -->
+  <section>
+    <p class="section-label">06 — Surfaces</p>
+    <h2 class="section-title">Light Mode Surfaces</h2>
+    <p class="section-desc">Semantic surface tokens. <code>content1/2/3</code> are layered elevation steps unique to this website.</p>
+
+    <div class="surfaces-grid">
+      <div class="surface-card">
+        <div class="surface-preview" style="background:hsl(0 0% 100%);"></div>
+        <div class="surface-info">
+          <div class="name">Background</div>
+          <div class="var">--background</div>
+          <div class="val">hsl(0 0% 100%)</div>
+        </div>
+      </div>
+      <div class="surface-card">
+        <div class="surface-preview" style="background:hsl(0 0% 100%);"></div>
+        <div class="surface-info">
+          <div class="name">Card / Content1</div>
+          <div class="var">--card / --content1</div>
+          <div class="val">hsl(0 0% 100%)</div>
+        </div>
+      </div>
+      <div class="surface-card">
+        <div class="surface-preview" style="background:hsl(0 0% 98%);"></div>
+        <div class="surface-info">
+          <div class="name">Content 2</div>
+          <div class="var">--content2</div>
+          <div class="val">hsl(0 0% 98%)</div>
+        </div>
+      </div>
+      <div class="surface-card">
+        <div class="surface-preview" style="background:hsl(0 0% 96%);"></div>
+        <div class="surface-info">
+          <div class="name">Content 3</div>
+          <div class="var">--content3</div>
+          <div class="val">hsl(0 0% 96%)</div>
+        </div>
+      </div>
+      <div class="surface-card">
+        <div class="surface-preview" style="background:hsl(220 14.3% 95.9%);"></div>
+        <div class="surface-info">
+          <div class="name">Secondary / Muted</div>
+          <div class="var">--secondary / --muted</div>
+          <div class="val">hsl(220 14.3% 95.9%)</div>
+        </div>
+      </div>
+      <div class="surface-card">
+        <div class="surface-preview" style="background:hsl(220 13% 91%);"></div>
+        <div class="surface-info">
+          <div class="name">Border / Input</div>
+          <div class="var">--border / --input</div>
+          <div class="val">hsl(220 13% 91%)</div>
+        </div>
+      </div>
+      <div class="surface-card">
+        <div class="surface-preview" style="background:hsl(219 98% 57%);"></div>
+        <div class="surface-info">
+          <div class="name">Primary</div>
+          <div class="var">--primary</div>
+          <div class="val">hsl(219 98% 57%)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 06. Dark Mode Surfaces -->
+  <section>
+    <p class="section-label">07 — Dark Mode</p>
+    <h2 class="section-title">Dark Mode Surfaces</h2>
+    <p class="section-desc">Activated via <code>html[data-theme="dark"]</code>. Note the stepped content layers for depth.</p>
+
+    <div class="dark-strip">
+      <div class="dark-swatch">
+        <div class="dark-swatch-color" style="background:hsl(240 10% 3.9%);"></div>
+        <div class="dark-swatch-name">Background</div>
+        <div class="dark-swatch-value">hsl(240 10% 3.9%)</div>
+      </div>
+      <div class="dark-swatch">
+        <div class="dark-swatch-color" style="background:hsl(240 10% 8%);"></div>
+        <div class="dark-swatch-name">Card / Content1</div>
+        <div class="dark-swatch-value">hsl(240 10% 8%)</div>
+      </div>
+      <div class="dark-swatch">
+        <div class="dark-swatch-color" style="background:hsl(240 10% 12%);"></div>
+        <div class="dark-swatch-name">Content 2</div>
+        <div class="dark-swatch-value">hsl(240 10% 12%)</div>
+      </div>
+      <div class="dark-swatch">
+        <div class="dark-swatch-color" style="background:hsl(240 10% 16%);"></div>
+        <div class="dark-swatch-name">Content 3</div>
+        <div class="dark-swatch-value">hsl(240 10% 16%)</div>
+      </div>
+      <div class="dark-swatch">
+        <div class="dark-swatch-color" style="background:hsl(215 27.9% 16.9%);"></div>
+        <div class="dark-swatch-name">Secondary</div>
+        <div class="dark-swatch-value">hsl(215 27.9% 16.9%)</div>
+      </div>
+      <div class="dark-swatch">
+        <div class="dark-swatch-color" style="background:hsl(240 3.7% 15.9%);"></div>
+        <div class="dark-swatch-name">Muted / Border</div>
+        <div class="dark-swatch-value">hsl(240 3.7% 15.9%)</div>
+      </div>
+      <div class="dark-swatch">
+        <div class="dark-swatch-color" style="background:hsl(219 98% 57%);"></div>
+        <div class="dark-swatch-name">Primary</div>
+        <div class="dark-swatch-value">hsl(219 98% 57%)<br>(same in dark)</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 07. Text Colors -->
+  <section>
+    <p class="section-label">08 — Text</p>
+    <h2 class="section-title">Text Colors</h2>
+    <p class="section-desc">Foreground tokens for all text rendering scenarios.</p>
+
+    <div class="table-wrap" style="margin-bottom:20px;">
+      <table class="token-table">
+        <thead>
+          <tr>
+            <th>Token</th>
+            <th>Light Value</th>
+            <th>Dark Value</th>
+            <th>Usage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>--foreground</code></td>
+            <td><span class="dot" style="background:hsl(224 71.4% 4.1%);"></span>hsl(224 71.4% 4.1%)</td>
+            <td><span class="dot" style="background:hsl(210 20% 98%); border:1px solid #ddd;"></span>hsl(210 20% 98%)</td>
+            <td>Primary body text</td>
+          </tr>
+          <tr>
+            <td><code>--muted-foreground</code></td>
+            <td><span class="dot" style="background:hsl(220 8.9% 46.1%);"></span>hsl(220 8.9% 46.1%)</td>
+            <td><span class="dot" style="background:hsl(240 5% 64.9%);"></span>hsl(240 5% 64.9%)</td>
+            <td>Secondary / helper text</td>
+          </tr>
+          <tr>
+            <td><code>--primary-foreground</code></td>
+            <td><span class="dot" style="background:hsl(0 0% 100%); border:1px solid #ddd;"></span>hsl(0 0% 100%)</td>
+            <td><span class="dot" style="background:hsl(0 0% 100%); border:1px solid #555;"></span>hsl(0 0% 100%)</td>
+            <td>Text on primary button/surface</td>
+          </tr>
+          <tr>
+            <td><code>--secondary-foreground</code></td>
+            <td><span class="dot" style="background:hsl(220.9 39.3% 11%);"></span>hsl(220.9 39.3% 11%)</td>
+            <td><span class="dot" style="background:hsl(210 20% 98%); border:1px solid #ddd;"></span>hsl(210 20% 98%)</td>
+            <td>Text on secondary surface</td>
+          </tr>
+          <tr>
+            <td><code>--destructive</code></td>
+            <td><span class="dot" style="background:hsl(0 84.2% 60.2%);"></span>hsl(0 84.2% 60.2%)</td>
+            <td><span class="dot" style="background:hsl(0 62.8% 30.6%);"></span>hsl(0 62.8% 30.6%)</td>
+            <td>Error / danger states</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;display:flex;flex-direction:column;gap:6px;">
+      <p style="font-size:14px;color:hsl(224 71.4% 4.1%);font-weight:500;">Foreground — primary body copy</p>
+      <p style="font-size:13px;color:hsl(220 8.9% 46.1%);">Muted foreground — descriptions and secondary labels</p>
+      <p style="font-size:13px;color:hsl(0 84.2% 60.2%);">Destructive — error and warning text</p>
+      <p style="font-size:13px;"><a style="color:hsl(219 98% 57%);text-decoration:underline;">Primary link color</a> — use primary for inline links</p>
+    </div>
+  </section>
+
+
+  <!-- ── 09. Typography -->
+  <section>
+    <p class="section-label">09 — Typography</p>
+    <h2 class="section-title">Typography</h2>
+    <p class="section-desc"><strong>Inter</strong> is used for all UI text. <strong>Sk-Modernist</strong> (local) is available for display headings.</p>
+
+    <div style="background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;margin-bottom:20px;">
+      <p style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted-foreground);margin-bottom:20px;">Font Families</p>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div>
+          <p style="font-size:11px;font-family:var(--font-mono);color:var(--muted-foreground);margin-bottom:4px;">--font-sans · Inter</p>
+          <p style="font-size:24px;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:-0.02em;">The quick brown fox jumps</p>
+        </div>
+        <div>
+          <p style="font-size:11px;font-family:var(--font-mono);color:var(--muted-foreground);margin-bottom:4px;">--font-display · Sk-Modernist</p>
+          <p style="font-size:24px;font-family:'Sk-Modernist',sans-serif;font-weight:700;letter-spacing:-0.01em;">The quick brown fox jumps</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;">
+      <p style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted-foreground);margin-bottom:20px;">Type Scale (Inter)</p>
+      <div class="type-stack">
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-label">Display</div>
+            <div class="type-spec">3rem / 700</div>
+          </div>
+          <div class="type-sample" style="font-size:3rem;font-weight:700;letter-spacing:-0.03em;line-height:1.1;">AI Chatbot</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-label">H1</div>
+            <div class="type-spec">2.25rem / 700</div>
+          </div>
+          <div class="type-sample" style="font-size:2.25rem;font-weight:700;letter-spacing:-0.02em;line-height:1.15;">AI Chatbot Platform</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-label">H2</div>
+            <div class="type-spec">1.875rem / 600</div>
+          </div>
+          <div class="type-sample" style="font-size:1.875rem;font-weight:600;letter-spacing:-0.02em;">Features & Integrations</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-label">H3</div>
+            <div class="type-spec">1.5rem / 600</div>
+          </div>
+          <div class="type-sample" style="font-size:1.5rem;font-weight:600;letter-spacing:-0.01em;">Connect your knowledge base</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-label">Body Large</div>
+            <div class="type-spec">1.125rem / 400</div>
+          </div>
+          <div class="type-sample" style="font-size:1.125rem;font-weight:400;color:hsl(220 8.9% 46.1%);">Build intelligent chatbots that understand your customers and resolve queries automatically.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-label">Body</div>
+            <div class="type-spec">1rem / 400</div>
+          </div>
+          <div class="type-sample" style="font-size:1rem;font-weight:400;color:hsl(220 8.9% 46.1%);">YourGPT helps you build, deploy and manage AI chatbots across all your support channels.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-label">Small / UI</div>
+            <div class="type-spec">0.875rem / 500</div>
+          </div>
+          <div class="type-sample" style="font-size:0.875rem;font-weight:500;">Navigation labels, table text, form elements</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-label">Caption</div>
+            <div class="type-spec">0.75rem / 500</div>
+          </div>
+          <div class="type-sample" style="font-size:0.75rem;font-weight:500;letter-spacing:0.04em;text-transform:uppercase;color:var(--muted-foreground);">Section labels, badges, overlines</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 11. Border Radius -->
+  <section>
+    <p class="section-label">10 — Radius</p>
+    <h2 class="section-title">Border Radius</h2>
+    <p class="section-desc">Base <code>--radius</code> is 0.5rem. Extended scale adds named steps.</p>
+
+    <div class="radius-row">
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:0;"></div>
+        <div class="r-label">None</div>
+        <div class="r-val">0px</div>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:4px;"></div>
+        <div class="r-label">sm</div>
+        <div class="r-val">0.25rem</div>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:6px;"></div>
+        <div class="r-label">md (calc)</div>
+        <div class="r-val">calc(var(--radius) - 2px)</div>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:8px;"></div>
+        <div class="r-label">DEFAULT</div>
+        <div class="r-val">0.5rem (--radius)</div>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:10px;"></div>
+        <div class="r-label">medium</div>
+        <div class="r-val">0.625rem</div>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:12px;"></div>
+        <div class="r-label">lg</div>
+        <div class="r-val">0.75rem</div>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:16px;"></div>
+        <div class="r-label">xl</div>
+        <div class="r-val">1rem</div>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:20px;"></div>
+        <div class="r-label">large</div>
+        <div class="r-val">1.25rem</div>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:32px;"></div>
+        <div class="r-label">4xl</div>
+        <div class="r-val">2rem</div>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:9999px;width:80px;"></div>
+        <div class="r-label">full</div>
+        <div class="r-val">9999px</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 12. Layout Tokens -->
+  <section>
+    <p class="section-label">11 — Layout</p>
+    <h2 class="section-title">Layout Tokens</h2>
+    <p class="section-desc">Navbar height and spacing tokens used for sticky positioning and scroll offsets.</p>
+
+    <div class="table-wrap">
+      <table class="token-table">
+        <thead>
+          <tr><th>Token</th><th>Value</th><th>Usage</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>--navbarHeight</code></td>
+            <td>60px <em style="color:var(--muted-foreground);font-size:11px;">(50px mobile)</em></td>
+            <td>Primary nav bar height; <code>h-navbar</code> utility</td>
+          </tr>
+          <tr>
+            <td><code>--secondaryNavbarHeight</code></td>
+            <td>42px <em style="color:var(--muted-foreground);font-size:11px;">(50px mobile)</em></td>
+            <td>Sub-navigation strip height</td>
+          </tr>
+          <tr>
+            <td><code>--bothNavHeight</code></td>
+            <td>102px <em style="color:var(--muted-foreground);font-size:11px;">(112px mobile)</em></td>
+            <td>Combined nav offset for page sections</td>
+          </tr>
+          <tr>
+            <td><code>--navOffset</code></td>
+            <td>90px</td>
+            <td>Scroll margin / anchor offset; <code>navOffset</code> spacing key</td>
+          </tr>
+          <tr>
+            <td><code>.common_width</code></td>
+            <td>max-width: 85vw; margin-inline: auto</td>
+            <td>Content container on wide screens</td>
+          </tr>
+          <tr>
+            <td><code>max-w-screen-xl</code></td>
+            <td>1280px</td>
+            <td>Navbar inner container max-width</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <!-- ── 13. Key Animations -->
+  <section>
+    <p class="section-label">12 — Animations</p>
+    <h2 class="section-title">Key Animations</h2>
+    <p class="section-desc">Named animations from <code>tailwind.config.js</code> and globals.</p>
+
+    <div class="table-wrap">
+      <table class="token-table">
+        <thead>
+          <tr><th>Class</th><th>Duration</th><th>Usage</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>animate-fadeUp</code></td><td>0.4s ease-in-out</td><td>Section / card entrance</td></tr>
+          <tr><td><code>animate-slideDownAndFade</code></td><td>400ms cubic</td><td>Dropdown / popover open</td></tr>
+          <tr><td><code>animate-slideUpAndFade</code></td><td>400ms cubic</td><td>Tooltip / modal open</td></tr>
+          <tr><td><code>animate-slideRightAndFade</code></td><td>400ms cubic</td><td>Side panel in</td></tr>
+          <tr><td><code>animate-marquee</code></td><td>var(--duration)</td><td>Logo marquee / ticker</td></tr>
+          <tr><td><code>animate-marquee-vertical</code></td><td>var(--duration)</td><td>Vertical ticker</td></tr>
+          <tr><td><code>animate-orbit</code></td><td>var(--duration)</td><td>Orbiting icon elements</td></tr>
+          <tr><td><code>animate-ripple</code></td><td>var(--duration, 2s)</td><td>Button / CTA ripple</td></tr>
+          <tr><td><code>animate-border-beam</code></td><td>var(--duration)s</td><td>Glowing border trace</td></tr>
+          <tr><td><code>animate-spotlight</code></td><td>2s ease .75s 1 forwards</td><td>Hero spotlight reveal</td></tr>
+          <tr><td><code>animate-rainbow</code></td><td>var(--speed, 2s)</td><td>Rainbow color cycle</td></tr>
+          <tr><td><code>animate-shine</code></td><td>var(--duration)</td><td>Shimmer / shine effect</td></tr>
+          <tr><td><code>.shineAnim</code></td><td>1.5s linear infinite</td><td>Skeleton loader shine</td></tr>
+          <tr><td><code>.animate-scroll</code></td><td>24s linear infinite alt</td><td>Infinite horizontal scroll</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <!-- ── 14. Icons -->
+  <section>
+    <p class="section-label">13 — Icons</p>
+    <h2 class="section-title">SVG Icons</h2>
+    <p class="section-desc">38 SVG icons used across the site — integration logos, platform icons, and UI glyphs. All in <code>assets/icons/</code>.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px;">
+      <style>
+        .icon-card {
+          background: var(--background);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-lg);
+          padding: 16px 8px 12px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 8px;
+          text-align: center;
+        }
+        .icon-card img { width: 32px; height: 32px; object-fit: contain; }
+        .icon-card span {
+          font-size: 10px;
+          color: var(--muted-foreground);
+          font-family: var(--font-mono);
+          word-break: break-all;
+          line-height: 1.3;
+        }
+      </style>
+      <div class="icon-card"><img src="assets/icons/android.svg" /><span>android</span></div>
+      <div class="icon-card"><img src="assets/icons/aws.svg" /><span>aws</span></div>
+      <div class="icon-card"><img src="assets/icons/bigcommerce.svg" /><span>bigcommerce</span></div>
+      <div class="icon-card"><img src="assets/icons/bubble.svg" /><span>bubble</span></div>
+      <div class="icon-card"><img src="assets/icons/carrd.svg" /><span>carrd</span></div>
+      <div class="icon-card"><img src="assets/icons/cohere.svg" /><span>cohere</span></div>
+      <div class="icon-card"><img src="assets/icons/dark-star.svg" /><span>dark-star</span></div>
+      <div class="icon-card"><img src="assets/icons/email-icon-2.svg" /><span>email-icon-2</span></div>
+      <div class="icon-card"><img src="assets/icons/email.svg" /><span>email</span></div>
+      <div class="icon-card"><img src="assets/icons/framer.svg" /><span>framer</span></div>
+      <div class="icon-card"><img src="assets/icons/github.svg" /><span>github</span></div>
+      <div class="icon-card"><img src="assets/icons/google-chat.svg" /><span>google-chat</span></div>
+      <div class="icon-card"><img src="assets/icons/google-full.svg" /><span>google-full</span></div>
+      <div class="icon-card"><img src="assets/icons/google.svg" /><span>google</span></div>
+      <div class="icon-card"><img src="assets/icons/gpt-driven-models.svg" /><span>gpt-driven-models</span></div>
+      <div class="icon-card"><img src="assets/icons/html.svg" /><span>html</span></div>
+      <div class="icon-card"><img src="assets/icons/integrate-ai-robot.svg" /><span>integrate-ai-robot</span></div>
+      <div class="icon-card"><img src="assets/icons/left-quote.svg" /><span>left-quote</span></div>
+      <div class="icon-card"><img src="assets/icons/make.svg" /><span>make</span></div>
+      <div class="icon-card"><img src="assets/icons/microsoft-new.svg" /><span>microsoft-new</span></div>
+      <div class="icon-card"><img src="assets/icons/microsoft.svg" /><span>microsoft</span></div>
+      <div class="icon-card"><img src="assets/icons/no-code-chatbot.svg" /><span>no-code-chatbot</span></div>
+      <div class="icon-card"><img src="assets/icons/nvidia.svg" /><span>nvidia</span></div>
+      <div class="icon-card"><img src="assets/icons/openai.svg" /><span>openai</span></div>
+      <div class="icon-card"><img src="assets/icons/pabbly-logo.svg" /><span>pabbly-logo</span></div>
+      <div class="icon-card"><img src="assets/icons/plugin.svg" /><span>plugin</span></div>
+      <div class="icon-card"><img src="assets/icons/right-quote.svg" /><span>right-quote</span></div>
+      <div class="icon-card"><img src="assets/icons/shopify-logo.svg" /><span>shopify-logo</span></div>
+      <div class="icon-card"><img src="assets/icons/sparkle.svg" /><span>sparkle</span></div>
+      <div class="icon-card"><img src="assets/icons/squarespace.svg" /><span>squarespace</span></div>
+      <div class="icon-card"><img src="assets/icons/twitter.svg" /><span>twitter</span></div>
+      <div class="icon-card"><img src="assets/icons/webflow-blue-bg.svg" /><span>webflow-blue-bg</span></div>
+      <div class="icon-card"><img src="assets/icons/wix-logo.svg" /><span>wix-logo</span></div>
+      <div class="icon-card"><img src="assets/icons/woocommerce-logo.svg" /><span>woocommerce-logo</span></div>
+      <div class="icon-card"><img src="assets/icons/woocommerce.svg" /><span>woocommerce</span></div>
+      <div class="icon-card"><img src="assets/icons/wordpress.svg" /><span>wordpress</span></div>
+      <div class="icon-card"><img src="assets/icons/youtube.svg" /><span>youtube</span></div>
+      <div class="icon-card"><img src="assets/icons/zapier-logo.svg" /><span>zapier-logo</span></div>
+    </div>
+  </section>
+
+
+  <!-- ── 15. Breakpoints -->
+  <section>
+    <p class="section-label">14 — Breakpoints</p>
+    <h2 class="section-title">Breakpoints</h2>
+    <p class="section-desc">Tailwind screen breakpoints including custom additions.</p>
+
+    <div class="table-wrap">
+      <table class="token-table">
+        <thead>
+          <tr><th>Key</th><th>Min-width</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>xsm</code></td><td>360px</td><td>Small phones</td></tr>
+          <tr><td><code>sm</code></td><td>640px</td><td>Tailwind default</td></tr>
+          <tr><td><code>md</code></td><td>768px</td><td>Mobile nav hides at md</td></tr>
+          <tr><td><code>lgm</code></td><td>900px</td><td>Custom — secondary nav links appear</td></tr>
+          <tr><td><code>lg</code></td><td>1024px</td><td>Tailwind default</td></tr>
+          <tr><td><code>2lg</code></td><td>1140px</td><td>Custom — mid-large viewport</td></tr>
+          <tr><td><code>xl</code></td><td>1280px</td><td>Tailwind default</td></tr>
+          <tr><td><code>2xl</code></td><td>1536px</td><td>Tailwind default</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</body>
+</html>

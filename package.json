@@ -1,0 +1,32 @@
+{
+  "name": "yourgpt-animation-studio",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Vite-based studio for YourGPT motion-graphic animations.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "link-to-studio": "node scripts/link-to-claude-studio.mjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^8.18.0",
+    "agentation": "*",
+    "clsx": "^2.1.1",
+    "gsap": "^3.12.5",
+    "motion": "^12.38.0",
+    "perfect-arrows": "^0.3.7",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.14.2",
+    "three": "^0.184.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "fast-glob": "^3.3.2",
+    "tailwindcss": "^4.0.0",
+    "vite": "^5.4.0"
+  }
+}

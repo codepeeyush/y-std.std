@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "duration": 78,
+  "fps": 30,
+  "tracks": [
+    {
+      "id": "track-video",
+      "name": "Video",
+      "type": "video",
+      "color": "#444",
+      "clips": [],
+      "muted": false,
+      "volume": 1,
+      "locked": true
+    },
+    {
+      "id": "track-videoclip",
+      "name": "Video Overlay",
+      "type": "videoclip",
+      "color": "#A855F7",
+      "clips": [],
+      "muted": false,
+      "volume": 1
+    },
+    {
+      "id": "track-audio-1",
+      "name": "Audio 1",
+      "type": "audio",
+      "color": "#00B4CC",
+      "clips": [
+        {
+          "id": "voice-main-v10",
+          "name": "VO v10 — keyword research",
+          "src": "audio/voice/voiceover-v10-1x1.mp3",
+          "startTime": 0,
+          "duration": 76.445,
+          "sourceDuration": 79.338254,
+          "volume": 1
+        }
+      ],
+      "muted": false,
+      "volume": 1,
+      "locked": true
+    },
+    {
+      "id": "track-sfx",
+      "name": "SFX",
+      "type": "audio",
+      "color": "#00B4CC",
+      "clips": [
+        {
+          "id": "sfx-intro-stamp",
+          "name": "stamp — logo intro",
+          "src": "audio/sfx/yg-stamp.mp3",
+          "startTime": 0.2,
+          "duration": 0.48,
+          "sourceDuration": 0.48,
+          "volume": 0.65
+        },
+        {
+          "id": "sfx-spotlight-reveal",
+          "name": "shimmer — spotlight morphs to text",
+          "src": "audio/sfx/spotlight-reveal.mp3",
+          "startTime": 0.6799999999999999,
+          "duration": 1,
+          "sourceDuration": 1,
+          "volume": 0.45
+        },
+        {
+          "id": "sfx-s1-cascade",
+          "name": "cascade — tool cards burst in",
+          "src": "audio/sfx/yg-cascade.mp3",
+          "startTime": 4.12,
+          "duration": 2,
+          "sourceDuration": 2,
+          "volume": 0.6
+        },
+        {
+          "id": "sfx-s2-stamp",
+          "name": "stamp — Slow. Repetitive. Manual.",
+          "src": "audio/sfx/yg-stamp.mp3",
+          "startTime": 17.5,
+          "duration": 0.48,
+          "sourceDuration": 0.48,
+          "volume": 0.7
+        },
+        {
+          "id": "sfx-s4-chalk",
+          "name": "chalk — AI agent typing",
+          "src": "audio/sfx/yg-chalk.mp3",
+          "startTime": 34.65,
+          "duration": 0.6,
+          "sourceDuration": 0.6,
+          "volume": 0.55
+        },
+        {
+          "id": "sfx-s4-whoosh",
+          "name": "whoosh — pill morphs full screen",
+          "src": "audio/sfx/whoosh.mp3",
+          "startTime": 38.2,
+          "duration": 0.6,
+          "sourceDuration": 0.6,
+          "volume": 0.6
+        },
+        {
+          "id": "sfx-s5-cascade",
+          "name": "cascade — signal cards fan out",
+          "src": "audio/sfx/yg-cascade.mp3",
+          "startTime": 43,
+          "duration": 2,
+          "sourceDuration": 2,
+          "volume": 0.7
+        },
+        {
+          "id": "sfx-s6-chime",
+          "name": "chime — ranked list reveal",
+          "src": "audio/sfx/chime.mp3",
+          "startTime": 50.5,
+          "duration": 0.8,
+          "sourceDuration": 0.8,
+          "volume": 0.65
+        },
+        {
+          "id": "sfx-s7-stamp-cta",
+          "name": "stamp — CTA + outro",
+          "src": "audio/sfx/yg-stamp.mp3",
+          "startTime": 64,
+          "duration": 0.48,
+          "sourceDuration": 0.48,
+          "volume": 0.75
+        }
+      ],
+      "muted": false,
+      "volume": 0.45
+    },
+    {
+      "id": "track-music",
+      "name": "Music",
+      "type": "audio",
+      "color": "#7C3AED",
+      "clips": [],
+      "muted": false,
+      "volume": 0.75
+    }
+  ],
+  "animationStart": 0,
+  "animationDuration": 77.5
+}

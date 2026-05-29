@@ -1,0 +1,33 @@
+/* Shared intro/outro design tokens — scoped to .intro-outro so they don't
+   leak to surrounding scenes. Variable values match the original handoff. */
+
+.intro-outro {
+  --bg: #ffffff;
+  --fg: #0b0b0c;
+  --muted: #86868b;
+  --soft: #f4f4f5;
+  --border: rgba(0, 0, 0, 0.08);
+  --grid: rgba(0, 0, 0, 0.04);
+  --primary: #1B5CFF;
+  --primary-contrast: #ffffff;
+
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'ss01', 'cv11';
+}
+
+.intro-outro[data-theme="dark"] {
+  --bg: #121212;
+  --fg: #f6f6f7;
+  --muted: #8a8a90;
+  --soft: #1a1a1c;
+  --border: rgba(255, 255, 255, 0.08);
+  --grid: rgba(255, 255, 255, 0.04);
+  --primary: #4E98FF;
+  --primary-contrast: #0b0b0c;
+}
+
+.intro-outro .mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}

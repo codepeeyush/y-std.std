@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Email Chatbot — Variant C</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #FFFFFF;
+        --ink: #0A0A0A;
+        --muted: #71706C;
+        --primary: #2563FF;
+        --primary-soft: #EEF1FF;
+        --success: #10B981;
+        --gradient-from: #4E55F1;
+        --gradient-to: #9D3CFF;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: 'Inter', system-ui, sans-serif;
+        background: #efeae0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+      }
+      .thumb {
+        width: 1280px;
+        height: 720px;
+        background:
+          radial-gradient(80% 60% at 100% 0%, rgba(78,85,241,0.10) 0%, transparent 60%),
+          radial-gradient(60% 50% at 0% 100%, rgba(157,60,255,0.08) 0%, transparent 60%),
+          var(--bg);
+        position: relative;
+        overflow: hidden;
+        color: var(--ink);
+      }
+      .stage {
+        position: relative;
+        width: 100%; height: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1.05fr;
+        align-items: center;
+        gap: 64px;
+        padding: 64px 88px;
+      }
+      .left {
+        display: flex; flex-direction: column;
+        gap: 24px;
+      }
+      .eyebrow {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 13px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--primary);
+        font-weight: 600;
+      }
+      .title {
+        font-size: 116px;
+        font-weight: 600;
+        line-height: 0.94;
+        letter-spacing: -0.045em;
+        color: var(--ink);
+        margin: 0;
+      }
+      .title em {
+        font-style: normal;
+        font-weight: 800;
+        background: linear-gradient(120deg, var(--gradient-from), var(--gradient-to));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .meta {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 14px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+      .meta .pill {
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--primary-soft);
+        color: var(--primary);
+        font-weight: 600;
+        letter-spacing: 0.14em;
+      }
+      .right {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .email {
+        width: 480px;
+        background: #fff;
+        border-radius: 20px;
+        border: 1px solid rgba(10,10,10,0.06);
+        box-shadow:
+          0 1px 2px rgba(10,10,10,0.04),
+          0 24px 60px rgba(78,85,241,0.18),
+          0 12px 28px rgba(0,0,0,0.06);
+        overflow: hidden;
+      }
+      .email-header {
+        padding: 18px 22px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        border-bottom: 1px solid rgba(10,10,10,0.06);
+        background: linear-gradient(180deg, #fafbff 0%, #fff 100%);
+      }
+      .avatar {
+        width: 44px; height: 44px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--gradient-from), var(--gradient-to));
+        display: flex; align-items: center; justify-content: center;
+        color: #fff;
+        font-weight: 700;
+        font-size: 16px;
+        letter-spacing: -0.02em;
+        box-shadow: 0 1px 2px rgba(78,85,241,0.20), 0 8px 22px rgba(78,85,241,0.30);
+      }
+      .header-text {
+        flex: 1; min-width: 0;
+      }
+      .from {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink);
+        letter-spacing: -0.005em;
+      }
+      .from .ai-tag {
+        margin-left: 8px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        background: linear-gradient(120deg, var(--gradient-from), var(--gradient-to));
+        color: #fff;
+      }
+      .timing {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 3px;
+        letter-spacing: 0.04em;
+      }
+      .timing strong {
+        color: var(--success);
+        font-weight: 600;
+      }
+      .email-body {
+        padding: 18px 22px 20px;
+      }
+      .subject {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--ink);
+        letter-spacing: -0.01em;
+        margin-bottom: 12px;
+      }
+      .reply {
+        font-size: 14px;
+        line-height: 1.55;
+        color: #2C2A28;
+      }
+      .reply strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .reply-meta {
+        margin-top: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        color: var(--muted);
+        letter-spacing: 0.04em;
+      }
+      .reply-meta .check {
+        width: 14px; height: 14px;
+        border-radius: 50%;
+        background: var(--success);
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .reply-meta .check svg { width: 8px; height: 8px; stroke: #fff; }
+      .footer {
+        position: absolute;
+        left: 88px;
+        right: 88px;
+        bottom: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .footer .lockup {
+        display: flex; align-items: center; gap: 12px;
+      }
+      .logo-chip {
+        width: 36px; height: 36px;
+        border-radius: 10px;
+        background: #fff;
+        border: 1px solid rgba(10,10,10,0.06);
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 1px 2px rgba(10,10,10,0.04), 0 4px 12px rgba(78,85,241,0.10);
+      }
+      .logo-chip img { width: 65%; height: 65%; object-fit: contain; }
+    </style>
+  </head>
+  <body>
+    <div class="thumb">
+      <div class="stage">
+        <div class="left">
+          <div class="eyebrow">Email Chatbot</div>
+          <h1 class="title">
+            AI handled<br />this in <em>0.6s.</em>
+          </h1>
+          <div class="meta">
+            <span class="pill">Auto-reply</span>
+            <span>Always on · Human-in-loop</span>
+          </div>
+        </div>
+
+        <div class="right">
+          <div class="email">
+            <div class="email-header">
+              <div class="avatar">YG</div>
+              <div class="header-text">
+                <div class="from">YourGPT Inbox <span class="ai-tag">AI</span></div>
+                <div class="timing">drafted in <strong>0.6 s</strong> · ready to send</div>
+              </div>
+            </div>
+            <div class="email-body">
+              <div class="subject">Re: Order #34829 — Refund processed</div>
+              <div class="reply">
+                Hi Sarah, thanks for reaching out. Your refund of <strong>$48.20</strong> was processed this morning and should reach your card in 2–3 business days. Tracking and receipt are attached.
+              </div>
+              <div class="reply-meta">
+                <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7" /></svg></span>
+                Approved · sent ✓
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="lockup">
+          <span class="logo-chip">
+            <img src="/products/yourgpt/design-system/assets/logos/yourgpt-chatbot-logo.svg" alt="YourGPT" />
+          </span>
+          <span>YourGPT</span>
+        </div>
+        <span>yourgpt.ai</span>
+      </div>
+    </div>
+      <script src="/thumbnails/_capture.js"></script>
+  </body>
+</html>

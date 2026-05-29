@@ -1,0 +1,20 @@
+Improving your trained AI knowledge base.
+
+Over time, your bot is trained on more and more data —
+often the same information across different sources.
+As things change, some sources update while others stay the same.
+You might miss it — but your customers won't.
+
+The same question starts getting two different answers,
+and those wrong answers create frustration, instead of helping your customer.
+
+YourGPT continuously scans your training in the background,
+spots every inconsistency in your knowledge base,
+and flags them the moment they appear.
+
+Open the issue, see which sources disagree,
+fix the data, and refine your training.
+
+Your bot stops contradicting itself.
+One answer, every time —
+for support that actually helps.

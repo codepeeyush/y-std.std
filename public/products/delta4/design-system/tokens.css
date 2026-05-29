@@ -1,0 +1,128 @@
+/* ─────────────────────────────────────────────────────────────
+   Delta4 Design System — CSS Custom Properties
+   YourGPT · delta4infotech.com
+   ───────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Caveat:wght@600;700&family=Kalam:wght@300;400&family=Crimson+Pro&display=swap');
+
+:root {
+  /* ── Backgrounds & Surfaces ── */
+  --bg:              #0C0C0C;    /* oklch(0.15 0 0)       page background    */
+  --surface-1:       #111118;    /* oklch(21% 0.01 264)   cards, sidebar     */
+  --surface-2:       #16161f;    /* oklch(26% 0.01 264)   nested cards       */
+  --surface-3:       #1d1d28;    /* oklch(31% 0.01 264)   hover surfaces     */
+  --border:          #2b2b2b;    /* oklch(0.27 0 0)        dividers          */
+  --border-subtle:   rgba(255,255,255,0.06);
+
+  /* ── Typography ── */
+  --text-primary:    #f8fafc;    /* oklch(98% 0.01 250)   headlines, body    */
+  --text-secondary:  #94a3b8;    /* oklch(65% 0.03 264)   descriptions       */
+  --text-muted:      #4b5563;    /* oklch(45% 0.02 264)   labels, hints      */
+
+  /* ── Brand / Primary ── */
+  --primary:         #EE5252;    /* oklch(65.76% 0.191 37.56) coral red      */
+  --primary-dark:    #c73d3d;    /* oklch(50% 0.21 29)    hover state        */
+  --primary-glow:    rgba(238,82,82,0.18);
+
+  /* ── Accent Palette ── */
+  --purple:          #9E7AFF;    /* oklch(60.4% 0.26 302) MagicCard          */
+  --pink:            #FE8BBB;    /* MagicCard gradient end                   */
+  --blue:            #7ab4e8;    /* oklch(69.6% 0.165 251)                   */
+  --light-blue:      #93d5e8;    /* oklch(80.2% 0.134 225)                   */
+  --lime:            #c9f264;    /* oklch(90.7% 0.231 133)                   */
+
+  /* ── Animated Text Colors ── */
+  --color-1:         #f5714a;    /* oklch(66.2% 0.225 25.9)  orange          */
+  --color-2:         #c45af5;    /* oklch(60.4% 0.26 302)    purple/magenta  */
+  --color-3:         #7ab4e8;    /* oklch(69.6% 0.165 251)   blue            */
+  --color-4:         #93d5e8;    /* oklch(80.2% 0.134 225)   light blue      */
+  --color-5:         #c9f264;    /* oklch(90.7% 0.231 133)   yellow-green    */
+
+  /* ── Border Radius ── */
+  --radius-sm:       4px;
+  --radius-md:       6px;
+  --radius-lg:       8px;
+  --radius-xl:       12px;
+  --radius-full:     9999px;
+
+  /* ── Typography Scale ── */
+  --font-sans:       'Inter', system-ui, sans-serif;
+  --font-hand:       'Caveat', cursive;         /* display / decorative     */
+  --font-kalam:      'Kalam', cursive;          /* casual / annotations     */
+  --font-serif:      'Crimson Pro', Georgia, serif;
+
+  --text-xs:         0.75rem;   /* 12px */
+  --text-sm:         0.875rem;  /* 14px */
+  --text-base:       1rem;      /* 16px */
+  --text-lg:         1.125rem;  /* 18px */
+  --text-xl:         1.25rem;   /* 20px */
+  --text-2xl:        1.5rem;    /* 24px */
+  --text-3xl:        1.875rem;  /* 30px */
+  --text-4xl:        2.25rem;   /* 36px */
+  --text-5xl:        3rem;      /* 48px */
+  --text-6xl:        3.75rem;   /* 60px */
+
+  /* ── Spacing ── */
+  --space-1:   0.25rem;   /*  4px */
+  --space-2:   0.5rem;    /*  8px */
+  --space-3:   0.75rem;   /* 12px */
+  --space-4:   1rem;      /* 16px */
+  --space-5:   1.25rem;   /* 20px */
+  --space-6:   1.5rem;    /* 24px */
+  --space-8:   2rem;      /* 32px */
+  --space-10:  2.5rem;    /* 40px */
+  --space-12:  3rem;      /* 48px */
+  --space-16:  4rem;      /* 64px */
+  --space-20:  5rem;      /* 80px */
+  --space-24:  6rem;      /* 96px */
+
+  /* ── Shadows ── */
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md:   0 4px 12px rgba(0,0,0,0.5);
+  --shadow-lg:   0 8px 24px rgba(0,0,0,0.6);
+  --shadow-glow: 0 0 0 3px var(--primary-glow);
+
+  /* ── Transitions ── */
+  --ease-default: all 0.15s ease;
+  --ease-slow:    all 0.3s ease;
+}
+
+/* ── Base resets using tokens ── */
+body {
+  background:  var(--bg);
+  color:       var(--text-primary);
+  font-family: var(--font-sans);
+  font-size:   var(--text-sm);
+  line-height: 1.6;
+}
+
+/* ── Keyframes ── */
+@keyframes dot-fade    { 0%,100%{opacity:.15} 50%{opacity:1} }
+@keyframes shimmer     { from{background-position:-200% 0} to{background-position:200% 0} }
+@keyframes marquee     { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+@keyframes eq-bar      { 0%,100%{transform:scaleY(0.25)} 50%{transform:scaleY(1)} }
+@keyframes spool-left  { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+@keyframes spool-right { from{transform:rotate(0deg)} to{transform:rotate(-360deg)} }
+@keyframes tape-shine  { 0%,100%{opacity:0.4} 50%{opacity:0.85} }
+
+/* ── Utility classes ── */
+.text-primary   { color: var(--text-primary) !important; }
+.text-secondary { color: var(--text-secondary) !important; }
+.text-muted     { color: var(--text-muted) !important; }
+.text-brand     { color: var(--primary) !important; }
+
+.bg-surface-1   { background: var(--surface-1) !important; }
+.bg-surface-2   { background: var(--surface-2) !important; }
+.bg-primary     { background: var(--primary) !important; }
+
+.font-sans   { font-family: var(--font-sans) !important; }
+.font-hand   { font-family: var(--font-hand) !important; }
+.font-kalam  { font-family: var(--font-kalam) !important; }
+.font-serif  { font-family: var(--font-serif) !important; }
+
+.border-default { border: 1px solid var(--border) !important; }
+.rounded-xl     { border-radius: var(--radius-xl) !important; }
+.rounded-full   { border-radius: var(--radius-full) !important; }
+
+.glow-primary   { box-shadow: var(--shadow-glow) !important; }
+.transition     { transition: var(--ease-default) !important; }

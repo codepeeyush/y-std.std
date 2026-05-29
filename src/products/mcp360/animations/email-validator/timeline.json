@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "duration": 129,
+  "fps": 30,
+  "tracks": [
+    {
+      "id": "track-video",
+      "name": "Video",
+      "type": "video",
+      "color": "#444",
+      "clips": [],
+      "muted": false,
+      "volume": 1,
+      "locked": true
+    },
+    {
+      "id": "track-videoclip",
+      "name": "Video Overlay",
+      "type": "videoclip",
+      "color": "#A855F7",
+      "clips": [],
+      "muted": false,
+      "volume": 1
+    },
+    {
+      "id": "track-audio-1",
+      "name": "Audio 1",
+      "type": "audio",
+      "color": "#00B4CC",
+      "clips": [
+        {
+          "id": "voice-main-v5",
+          "name": "VO v5 — email validator",
+          "src": "audio/voice/voiceover-v6.mp3",
+          "startTime": 0,
+          "duration": 87.238866,
+          "sourceDuration": 87.238866,
+          "volume": 1
+        },
+        {
+          "id": "clip-cta-mcp360ai",
+          "name": "CTA — MCP360.ai",
+          "src": "audio/voice/cta-mcp360ai-v2.mp3",
+          "startTime": 87.238866,
+          "duration": 2.136,
+          "sourceDuration": 2.136236,
+          "volume": 1
+        },
+        {
+          "id": "clip-cta-try-now",
+          "name": "CTA — Try it now (slow)",
+          "src": "audio/voice/cta-try-now-slow-v2.mp3",
+          "startTime": 90,
+          "duration": 0.939,
+          "sourceDuration": 0.93941,
+          "volume": 1
+        }
+      ],
+      "muted": false,
+      "volume": 1,
+      "locked": true
+    },
+    {
+      "id": "track-sfx",
+      "name": "SFX",
+      "type": "audio",
+      "color": "#00B4CC",
+      "clips": [
+        {
+          "id": "sfx-intro-stamp",
+          "name": "stamp — logo intro",
+          "src": "audio/sfx/yg-stamp.mp3",
+          "startTime": 0.2,
+          "duration": 0.48,
+          "sourceDuration": 0.48,
+          "volume": 0.65
+        },
+        {
+          "id": "sfx-spotlight-reveal",
+          "name": "ting — spotlight morphs to text",
+          "src": "audio/sfx/spotlight-reveal.mp3",
+          "startTime": 0.68,
+          "duration": 1,
+          "sourceDuration": 1,
+          "volume": 0.45
+        },
+        {
+          "id": "sfx-s1-cascade",
+          "name": "cascade — lead sources burst in",
+          "src": "audio/sfx/yg-cascade.mp3",
+          "startTime": 4.12,
+          "duration": 2,
+          "sourceDuration": 2,
+          "volume": 0.6
+        },
+        {
+          "id": "sfx-s2-stamp",
+          "name": "stamp — hidden problem reveal",
+          "src": "audio/sfx/yg-stamp.mp3",
+          "startTime": 11.2,
+          "duration": 0.48,
+          "sourceDuration": 0.48,
+          "volume": 0.65
+        },
+        {
+          "id": "sfx-s7-cascade",
+          "name": "cascade — MCP validation runs",
+          "src": "audio/sfx/yg-cascade.mp3",
+          "startTime": 48.1,
+          "duration": 2,
+          "sourceDuration": 2,
+          "volume": 0.7
+        },
+        {
+          "id": "sfx-s8-chime",
+          "name": "chime — clean list reveal",
+          "src": "audio/sfx/chime.mp3",
+          "startTime": 58.1,
+          "duration": 0.8,
+          "sourceDuration": 0.8,
+          "volume": 0.65
+        },
+        {
+          "id": "sfx-outro-stamp",
+          "name": "stamp — outro brand",
+          "src": "audio/sfx/yg-stamp.mp3",
+          "startTime": 72.1,
+          "duration": 0.48,
+          "sourceDuration": 0.48,
+          "volume": 0.75
+        }
+      ],
+      "muted": false,
+      "volume": 0.45
+    },
+    {
+      "id": "track-music",
+      "name": "Music",
+      "type": "audio",
+      "color": "#7C3AED",
+      "clips": [],
+      "muted": false,
+      "volume": 0.75
+    }
+  ],
+  "animationStart": 0,
+  "animationDuration": 128.5
+}

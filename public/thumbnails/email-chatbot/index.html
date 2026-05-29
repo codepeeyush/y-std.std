@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Email Chatbot — Thumbnail Variants</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: 'Inter', system-ui, sans-serif;
+        background: #f4f1ea;
+        color: #0a0a0a;
+        padding: 60px 80px 100px;
+        min-height: 100vh;
+      }
+      header {
+        max-width: 1280px;
+        margin: 0 auto 48px;
+      }
+      h1 {
+        font-style: italic;
+        font-weight: 500;
+        font-size: 56px;
+        letter-spacing: -0.03em;
+        line-height: 1;
+        margin: 0 0 12px;
+      }
+      .lede {
+        font-size: 16px;
+        color: #71706c;
+        max-width: 640px;
+        line-height: 1.5;
+        margin: 0;
+      }
+      .grid {
+        max-width: 1280px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 48px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid rgba(10,10,10,0.08);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 1px 2px rgba(10,10,10,0.04), 0 12px 28px rgba(10,10,10,0.04);
+      }
+      .card-head {
+        padding: 18px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(10,10,10,0.06);
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #71706c;
+      }
+      .card-head .label {
+        display: flex; align-items: center; gap: 12px;
+      }
+      .card-head .num {
+        background: #efeae0;
+        padding: 4px 10px;
+        border-radius: 6px;
+        color: #0a0a0a;
+        font-weight: 600;
+      }
+      .card-head .title {
+        color: #0a0a0a;
+        font-weight: 500;
+        text-transform: none;
+        letter-spacing: 0.04em;
+        font-size: 13px;
+      }
+      .card-head a {
+        color: #2563ff;
+        text-decoration: none;
+        letter-spacing: 0.14em;
+        font-weight: 600;
+      }
+      .card-head a:hover { text-decoration: underline; }
+      .frame {
+        position: relative;
+        background: #efeae0;
+      }
+      iframe {
+        display: block;
+        width: 1280px;
+        height: 720px;
+        border: 0;
+        margin: 0 auto;
+      }
+      .help {
+        max-width: 1280px;
+        margin: 60px auto 0;
+        padding: 24px 28px;
+        background: #fff;
+        border: 1px dashed rgba(10,10,10,0.18);
+        border-radius: 12px;
+      }
+      .help h2 {
+        margin: 0 0 12px;
+        font-size: 14px;
+        font-family: 'JetBrains Mono', monospace;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #71706c;
+        font-weight: 600;
+      }
+      .help p {
+        margin: 0 0 8px;
+        font-size: 14px;
+        line-height: 1.55;
+        color: #2c2a28;
+      }
+      .help code {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        background: #f4f1ea;
+        padding: 2px 6px;
+        border-radius: 4px;
+        color: #0a0a0a;
+      }
+      .help kbd {
+        display: inline-block;
+        padding: 2px 8px;
+        background: #fff;
+        border: 1px solid rgba(10,10,10,0.16);
+        border-radius: 5px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        line-height: 1;
+        box-shadow: 0 1px 0 rgba(10,10,10,0.06);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>email chatbot — thumbnails</h1>
+      <p class="lede">
+        Three variants. Each renders at YouTube native 1280×720. Open any variant in a new tab to capture a clean PNG.
+      </p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-head">
+          <div class="label">
+            <span class="num">A</span>
+            <span class="title">Inbox replies itself.</span>
+          </div>
+          <a href="a.html" target="_blank">OPEN ↗</a>
+        </div>
+        <div class="frame"><iframe src="a.html" loading="lazy"></iframe></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="label">
+            <span class="num">B</span>
+            <span class="title">240 emails replied today.</span>
+          </div>
+          <a href="b.html" target="_blank">OPEN ↗</a>
+        </div>
+        <div class="frame"><iframe src="b.html" loading="lazy"></iframe></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="label">
+            <span class="num">C</span>
+            <span class="title">AI handled this in 0.6s.</span>
+          </div>
+          <a href="c.html" target="_blank">OPEN ↗</a>
+        </div>
+        <div class="frame"><iframe src="c.html" loading="lazy"></iframe></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="label">
+            <span class="num">D</span>
+            <span class="title">Reply to every email — in seconds.</span>
+          </div>
+          <a href="d.html" target="_blank">OPEN ↗</a>
+        </div>
+        <div class="frame"><iframe src="d.html" loading="lazy"></iframe></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="label">
+            <span class="num">E</span>
+            <span class="title">AI for Email Support — w/ doodles.</span>
+          </div>
+          <a href="e.html" target="_blank">OPEN ↗</a>
+        </div>
+        <div class="frame"><iframe src="e.html" loading="lazy"></iframe></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="label">
+            <span class="num">F</span>
+            <span class="title">YourGPT AI for Email Support.</span>
+          </div>
+          <a href="f.html" target="_blank">OPEN ↗</a>
+        </div>
+        <div class="frame"><iframe src="f.html" loading="lazy"></iframe></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="label">
+            <span class="num">G</span>
+            <span class="title">3D illustrated icons bg.</span>
+          </div>
+          <a href="g.html" target="_blank">OPEN ↗</a>
+        </div>
+        <div class="frame"><iframe src="g.html" loading="lazy"></iframe></div>
+      </div>
+    </div>
+
+    <div class="help">
+      <h2>How to export as PNG</h2>
+      <p>Open any variant in a new tab (the OPEN ↗ links). Then in Chrome:</p>
+      <p>
+        <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>P</kbd> to open the command menu →
+        type <code>full size screenshot</code> →
+        Chrome saves a 1280×720 PNG to your Downloads.
+      </p>
+      <p>
+        Or right-click the rendered area and choose <strong>Capture node screenshot</strong> after picking the <code>.thumb</code> element in DevTools.
+      </p>
+      <p style="margin-top:16px;color:#71706c;font-size:13px;">
+        Want a 4th variant or to tune copy? Tell me which direction (text-led / data / product UI / a totally different angle) and I'll add it.
+      </p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+HTTP/2 200 
+date: Fri, 01 May 2026 09:50:28 GMT
+server: uvicorn
+access-control-expose-headers: character-cost
+character-cost: 13
+content-length: 10493
+content-type: audio/mpeg
+vary: Accept-Language
+access-control-allow-origin: *
+access-control-allow-headers: *
+access-control-allow-methods: POST, PATCH, OPTIONS, DELETE, GET, PUT
+access-control-max-age: 600
+strict-transport-security: max-age=1800;
+x-trace-id: 18ef77c26c1bd1a7dda13bbdb9a0f762
+x-region: us-central1
+via: 1.1 google
+alt-svc: h3=":443"; ma=2592000
+

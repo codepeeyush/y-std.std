@@ -1,0 +1,24 @@
+HTTP/2 200 
+date: Fri, 01 May 2026 13:16:38 GMT
+server: uvicorn
+request-id: C0aYNy6pbcUPuCgsVLoR
+access-control-expose-headers: request-id, history-item-id, character-cost, regeneration-count, generation-info, current-concurrent-requests, maximum-concurrent-requests
+history-item-id: IrkoVwBdYJ0yZeIf1E91
+current-concurrent-requests: 1
+workspace-concurrent-requests: 1
+maximum-concurrent-requests: 5
+character-cost: 29
+tts-latency-ms: 911
+content-length: 68589
+content-type: audio/mpeg
+vary: Accept-Language
+access-control-allow-origin: *
+access-control-allow-headers: *
+access-control-allow-methods: POST, PATCH, OPTIONS, DELETE, GET, PUT
+access-control-max-age: 600
+strict-transport-security: max-age=1800;
+x-trace-id: 2cef59916b0c37522db64a8f6f5bda54
+x-region: asia-southeast1
+via: 1.1 google
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+

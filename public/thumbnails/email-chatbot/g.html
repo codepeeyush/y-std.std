@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Email Chatbot — Variant G</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #2563FF;
+        --primary-deep: #1B47E0;
+        --ink: #0A1628;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: 'Inter', system-ui, sans-serif;
+        background: #efeae0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+      }
+      .thumb {
+        width: 1280px;
+        height: 720px;
+        position: relative;
+        overflow: hidden;
+        color: var(--ink);
+        /* The 16:9 illustration as full-bleed bg — already has the icons
+           composed on the right with empty space on the left for the title. */
+        background:
+          url('/thumbnails/email-chatbot/email-bg.png') center / cover no-repeat,
+          #FAFBFD;
+      }
+      /* Soft gradient ramp on the left so the title reads cleanly even
+         where the bg has subtle noise. Fades out by mid-canvas. */
+      .thumb::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(250, 251, 253, 0.86) 0%,
+          rgba(250, 251, 253, 0.55) 35%,
+          rgba(250, 251, 253, 0) 55%
+        );
+        pointer-events: none;
+      }
+      .stage {
+        position: relative;
+        z-index: 1;
+        width: 100%; height: 100%;
+        display: flex;
+        align-items: center;
+        padding: 64px 80px;
+      }
+      .left {
+        max-width: 560px;
+      }
+      /* ── Brand mark top-left (bare SVG, no chip, no wordmark) ── */
+      .lockup {
+        position: absolute;
+        top: 48px;
+        left: 80px;
+        z-index: 2;
+        height: 42px;
+        display: flex;
+        align-items: center;
+      }
+      .lockup img { height: 100%; width: auto; object-fit: contain; display: block; }
+      .title {
+        font-size: 96px;
+        font-weight: 600;
+        line-height: 1.04;
+        letter-spacing: -0.045em;
+        color: var(--ink);
+        margin: 0;
+      }
+      .title em {
+        font-style: normal;
+        font-weight: 700;
+        color: var(--primary);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="thumb">
+      <div class="lockup">
+        <img src="/products/yourgpt/design-system/assets/logos/yourgpt-logo.svg" alt="YourGPT" />
+      </div>
+      <div class="stage">
+        <div class="left">
+          <h1 class="title">
+            <em>AI Agent</em> for<br />Email Support
+          </h1>
+        </div>
+      </div>
+    </div>
+      <script src="/thumbnails/_capture.js"></script>
+  </body>
+</html>

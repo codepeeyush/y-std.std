@@ -1,0 +1,560 @@
+/* Tailwind v4 — single import is the whole framework. */
+@import "tailwindcss";
+
+/* shadcn-style design tokens — scoped to .theme so multiple themed regions
+   can co-exist without leaking onto <html>. Mirror of /components/theme. */
+@layer base {
+  /* Token definitions are scoped to explicit `data-theme` so a bare `.theme`
+     wrapper (no data-theme attribute) doesn't override tokens that were
+     defined by an ancestor `.theme[data-theme=…]`. This lets the Studio's
+     outer wrapper pick the theme once and have it cascade into every scene
+     instead of each scene hard-coding its own copy. */
+  .theme[data-theme="light"] {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+
+    /* YourGPT brand — #2949FF */
+    --primary: 231 100% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --success: 142.1 76.2% 36.3%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 32.5 94.6% 43.7%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 231 100% 58%;
+
+    --radius: 0.5rem;
+
+    /* ── Elevation — single source of truth for all card / chip / disc
+       depth. Use as `box-shadow: var(--shadow-md)`. Each step layers a
+       crisp 1-2 px close shadow with a softer ambient bloom for a real,
+       light-from-above feel. */
+    --shadow-xs: 0 1px 2px hsl(var(--foreground) / 0.04);
+    --shadow-sm: 0 1px 2px hsl(var(--foreground) / 0.04),
+                 0 4px 12px hsl(var(--foreground) / 0.04);
+    --shadow-md: 0 1px 2px hsl(var(--foreground) / 0.04),
+                 0 8px 24px hsl(var(--foreground) / 0.06);
+    --shadow-lg: 0 1px 2px hsl(var(--foreground) / 0.05),
+                 0 16px 40px hsl(var(--foreground) / 0.08);
+    --shadow-xl: 0 1px 2px hsl(var(--foreground) / 0.06),
+                 0 24px 64px hsl(var(--foreground) / 0.10);
+
+    /* Brand-tinted halos — for elements that should *glow* in their own
+       hue (the bot avatar, the verified shield, source-conflict pills). */
+    --shadow-primary:     0 1px 2px hsl(var(--primary) / 0.20),
+                          0 14px 32px hsl(var(--primary) / 0.30);
+    --shadow-success:     0 1px 2px hsl(var(--success) / 0.18),
+                          0 12px 28px hsl(var(--success) / 0.28);
+    --shadow-destructive: 0 1px 2px hsl(var(--destructive) / 0.18),
+                          0 12px 28px hsl(var(--destructive) / 0.24);
+
+    /* Inner highlights — placed on the *top* edge of cards / bubbles to
+       give a faint "lit-from-above" rim. Pairs with --shadow-md. */
+    --rim-light: inset 0 1px 0 hsl(0 0% 100% / 0.6);
+
+    /* Radius tokens — keep in sync with cornerShape: squircle for pill
+       elements. Use --radius-* on rectangles, --radius-pill on capsules. */
+    --radius-xs:   6px;
+    --radius-sm:   8px;
+    --radius-md:   12px;
+    --radius-lg:   16px;
+    --radius-xl:   20px;
+    --radius-2xl:  28px;
+    --radius-pill: 9999px;
+
+    /* Atmospheric canvas wash — subtle off-white radial that lifts the
+       composition off a dead-flat #fff. Used by .canvas-atmosphere. */
+    --atmo-1: hsl(231 100% 58% / 0.04);   /* faint primary bloom */
+    --atmo-2: hsl(240 30% 96% / 1);       /* cool stone */
+    --atmo-3: hsl(0 0% 100% / 1);
+
+    /* ── Brand gradient tokens ───────────────────────────────────────
+       Single source of truth for the YourGPT royal-blue gradient used
+       across every animation. Reference these variables anywhere a
+       branded surface needs the same gradient sheen (bot avatar,
+       brand-stamp discs, atmospheric blur backgrounds, key feature
+       surfaces) so the brand identity reads consistent across pieces.
+       ─────────────────────────────────────────────────────────────── */
+    --gradient-primary-from: hsl(231 100% 70%);            /* light royal */
+    --gradient-primary-mid:  hsl(var(--primary));          /* #2949ff */
+    --gradient-primary-to:   hsl(231 90% 50%);             /* deeper royal */
+
+    /* The signature radial — bot avatar, brand stamps. */
+    --gradient-primary:
+      radial-gradient(120% 120% at 30% 25%,
+        var(--gradient-primary-from) 0%,
+        var(--gradient-primary-mid) 55%,
+        var(--gradient-primary-to) 100%);
+
+    /* Atmospheric blur background — same hue family as the bot avatar
+       but at very low saturation; gives any scene a soft branded wash
+       without overwhelming foreground content. */
+    --gradient-atmosphere:
+      radial-gradient(80% 100% at -10% -15%, hsl(231 100% 90%) 0%, transparent 60%),
+      radial-gradient(80% 100% at 115% 120%, hsl(231 100% 86%) 0%, transparent 60%),
+      hsl(231 100% 98%);
+  }
+
+  .theme[data-theme="dark"] {
+    /* Brand-tuned dark palette — bg = #0B0B0D (near-black, faintly cool),
+       card lifts ~6% in lightness so cards elevate above the canvas.
+       Hue/sat held constant so the family stays neutral. */
+    --background: 240 9% 5%;             /* #0B0B0D */
+    --foreground: 0 0% 98%;
+    --card: 240 9% 11%;                  /* ~#1A1A1F — lifted card */
+    --card-foreground: 0 0% 98%;
+    --popover: 240 9% 11%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 231 90% 68%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 142.1 70.6% 45.3%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 60%;
+    --warning-foreground: 240 10% 3.9%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 231 90% 68%;
+
+    /* Dark-mode atmosphere — a near-black canvas with a faint cool bloom
+       and the same subtle primary halo top-left. Keeps `.canvas-atmosphere`
+       readable in dark mode instead of falling back to undefined gradients. */
+    --atmo-1: hsl(231 90% 68% / 0.06);
+    --atmo-2: hsl(240 8% 8% / 1);
+    --atmo-3: hsl(240 10% 4% / 1);
+  }
+
+  /* `.theme` only carries tokens + text color. Painting the surface is
+     opt-in (use Tailwind's `bg-background` or set it on a wrapper) so
+     stacked themed regions don't occlude each other. */
+  .theme {
+    color: hsl(var(--foreground));
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  /* Squircle utility — applies the iOS-style continuous corner curve
+     to anything rectangular. Falls back to plain border-radius in
+     browsers that don't support `corner-shape`. Use on cards, chips,
+     buttons, panels — anywhere a hard 12-px corner would feel sharp.
+     Pair with rounded-{md,lg,xl} or borderRadius: var(--radius-*). */
+  .squircle {
+    corner-shape: squircle;
+    -webkit-corner-shape: squircle;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────
+     Studio chrome — typography shell for the sidebar + browse views.
+     The `--chrome-*` tokens are defined on `.theme` so the outer Studio
+     wrapper can paint its background using them WITHOUT inheriting
+     chrome typography down to animation stages. Apply `.studio-chrome`
+     ONLY to elements where the new font + letter-spacing should apply
+     (the sidebar, the BrowseView page) — never to a wrapper that
+     contains the StagePane / animation tree.
+     ─────────────────────────────────────────────────────────────────── */
+  .theme[data-theme="light"] {
+    --chrome-bg:        hsl(38 18% 97%);
+    --chrome-surface:   hsl(0 0% 100%);
+    --chrome-fg:        hsl(20 8% 9%);
+    --chrome-strong:    hsl(20 8% 4%);
+    --chrome-muted:     hsl(28 6% 44%);
+    --chrome-faint:     hsl(28 6% 60%);
+    --chrome-line:      hsl(30 10% 88%);
+    --chrome-line-soft: hsl(30 12% 93%);
+    --chrome-hover:     hsl(38 18% 94%);
+    --chrome-active:    hsl(20 8% 9%);
+    --chrome-active-fg: hsl(38 18% 97%);
+    --chrome-accent:    hsl(14 88% 50%);
+    --chrome-accent-soft: hsl(14 88% 50% / 0.10);
+  }
+  .theme[data-theme="dark"] {
+    --chrome-bg:        hsl(28 6% 7%);
+    --chrome-surface:   hsl(28 6% 10%);
+    --chrome-fg:        hsl(38 14% 92%);
+    --chrome-strong:    hsl(38 18% 97%);
+    --chrome-muted:     hsl(28 4% 52%);
+    --chrome-faint:     hsl(28 4% 38%);
+    --chrome-line:      hsl(28 6% 16%);
+    --chrome-line-soft: hsl(28 6% 13%);
+    --chrome-hover:     hsl(28 6% 12%);
+    --chrome-active:    hsl(38 14% 92%);
+    --chrome-active-fg: hsl(28 6% 7%);
+    --chrome-accent:    hsl(20 92% 60%);
+    --chrome-accent-soft: hsl(20 92% 60% / 0.14);
+  }
+  .studio-chrome {
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: 'ss01', 'cv11';
+    letter-spacing: -0.005em;
+  }
+  /* Page-title display — Inter italic at a generous size for one moment of
+     personality. Used by BrowseView's h1 and the sidebar wordmark. */
+  .studio-chrome .display-italic {
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+  }
+  /* Tiny tracked label — uppercase, mono, used for breadcrumbs / section heads. */
+  .studio-chrome .eyebrow {
+    font-size: 9px;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--chrome-muted);
+  }
+  /* Hairline 1px rule that respects light/dark. */
+  .studio-chrome .hairline {
+    background: var(--chrome-line);
+    height: 1px;
+  }
+  /* ─────────────────────────────────────────────────────────────────────
+     Motion tokens — durations and easings used across chrome interactions.
+     Following userinterface-wiki rules:
+       • duration-press-hover: 140ms hover, 200ms small-state changes
+       • easing-entrance-ease-out: ease-out for hover-in
+       • easing-no-linear-motion: cubic-bezier (not linear)
+       • physics-active-state: subtle scale on :active
+     ─────────────────────────────────────────────────────────────────── */
+  .studio-chrome {
+    --chrome-ease:     cubic-bezier(0.4, 0, 0.2, 1);
+    --chrome-ease-out: cubic-bezier(0.2, 0, 0, 1);
+    --chrome-dur-fast:  140ms;
+    --chrome-dur-state: 200ms;
+  }
+
+  /* Default transition for every interactive element in the chrome — picks
+     up bg/color/border/transform changes so we don't have to repeat
+     `transition:` per component. */
+  .studio-chrome a,
+  .studio-chrome button {
+    transition:
+      background-color var(--chrome-dur-fast) var(--chrome-ease),
+      color            var(--chrome-dur-fast) var(--chrome-ease),
+      border-color     var(--chrome-dur-fast) var(--chrome-ease),
+      transform        var(--chrome-dur-fast) var(--chrome-ease),
+      opacity          var(--chrome-dur-fast) var(--chrome-ease);
+  }
+
+  /* ── Sidebar nav items ─────────────────────────────────────────────── */
+  .studio-chrome .chrome-nav-item:hover {
+    color: var(--chrome-strong);
+    background: var(--chrome-hover);
+  }
+  .studio-chrome .chrome-nav-item:active {
+    transform: scale(0.985);
+  }
+  .studio-chrome .chrome-nav-dot {
+    transition:
+      background-color var(--chrome-dur-fast) var(--chrome-ease),
+      transform        var(--chrome-dur-fast) var(--chrome-ease);
+  }
+  .studio-chrome .chrome-nav-item:hover .chrome-nav-dot {
+    background: var(--chrome-strong);
+    transform: scale(1.5);
+  }
+
+  /* ── Group buttons (caret + label + count) ─────────────────────────── */
+  .studio-chrome .chrome-group-toggle:hover {
+    color: var(--chrome-strong);
+  }
+
+  /* ── Home button — invisible hit-area pad via pseudo, bg on hover ──── */
+  .studio-chrome .chrome-home {
+    position: relative;
+  }
+  .studio-chrome .chrome-home::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 6px;
+    background: transparent;
+    transition: background-color var(--chrome-dur-fast) var(--chrome-ease);
+    z-index: -1;
+  }
+  .studio-chrome .chrome-home:hover::after {
+    background: var(--chrome-hover);
+  }
+
+  /* ── Back button (breadcrumb) — same hit-pad pattern, with a tiny */
+  /* horizontal nudge on hover to suggest direction.                  */
+  .studio-chrome .chrome-back {
+    position: relative;
+  }
+  .studio-chrome .chrome-back::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 6px;
+    background: transparent;
+    transition: background-color var(--chrome-dur-fast) var(--chrome-ease);
+    z-index: -1;
+  }
+  .studio-chrome .chrome-back:hover::after {
+    background: var(--chrome-hover);
+  }
+  .studio-chrome .chrome-back svg {
+    transition: transform var(--chrome-dur-fast) var(--chrome-ease-out);
+  }
+  .studio-chrome .chrome-back:hover svg {
+    transform: translateX(-1px);
+  }
+
+  /* ── Theme toggle (lt · dk) ────────────────────────────────────────── */
+  .studio-chrome .chrome-theme-btn:hover {
+    color: var(--chrome-strong);
+  }
+
+  /* ── Product picker ────────────────────────────────────────────────── */
+  .studio-chrome .chrome-product-trigger:hover {
+    background: var(--chrome-hover);
+    border-color: var(--chrome-faint);
+  }
+  .studio-chrome .chrome-product-item:hover {
+    background: var(--chrome-hover);
+  }
+
+  /* ── Thumbnail rows (inline under active animation) ─────────────── */
+  .studio-chrome .chrome-thumb-row:hover {
+    background: var(--chrome-hover);
+    color: var(--chrome-strong);
+  }
+  .studio-chrome .chrome-thumb-toggle:hover {
+    color: var(--chrome-strong);
+  }
+
+  /* ── Cards (BrowseView grid) ───────────────────────────────────────── */
+  .studio-chrome .studio-card {
+    position: relative;
+    transition:
+      background-color var(--chrome-dur-state) var(--chrome-ease),
+      border-color     var(--chrome-dur-fast)  var(--chrome-ease),
+      transform        var(--chrome-dur-fast)  var(--chrome-ease);
+  }
+  .studio-chrome .studio-card:hover {
+    background: var(--chrome-hover);
+    border-color: var(--chrome-faint);
+  }
+  .studio-chrome .studio-card:active {
+    transform: scale(0.992);
+  }
+
+  /* Card top-right arrow (external link) — slight slide on card hover. */
+  .studio-chrome .chrome-external-arrow {
+    transition: transform var(--chrome-dur-fast) var(--chrome-ease-out),
+                color     var(--chrome-dur-fast) var(--chrome-ease);
+  }
+  .studio-chrome .studio-card:hover .chrome-external-arrow {
+    transform: translate(1px, -1px);
+    color: var(--chrome-strong);
+  }
+
+  /* Card type-dot (animation/component) — brightens on card hover. */
+  .studio-chrome .chrome-card-dot {
+    transition:
+      background-color var(--chrome-dur-fast) var(--chrome-ease),
+      transform        var(--chrome-dur-fast) var(--chrome-ease);
+  }
+  .studio-chrome .studio-card:hover .chrome-card-dot {
+    transform: scale(1.4);
+  }
+
+  /* ── Focus ring (keyboard navigation — instant, no transition) ─────── */
+  .studio-chrome a:focus-visible,
+  .studio-chrome button:focus-visible {
+    outline: 2px solid var(--chrome-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* ── Custom scrollbar matching the editorial register ──────────────── */
+  .studio-chrome ::-webkit-scrollbar { width: 8px; height: 8px; }
+  .studio-chrome ::-webkit-scrollbar-track { background: transparent; }
+  .studio-chrome ::-webkit-scrollbar-thumb {
+    background: var(--chrome-line);
+    border-radius: 4px;
+    transition: background-color var(--chrome-dur-fast) var(--chrome-ease);
+  }
+  .studio-chrome ::-webkit-scrollbar-thumb:hover {
+    background: var(--chrome-faint);
+  }
+
+  /* ── Reduced motion — disable all chrome transitions ───────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    .studio-chrome a,
+    .studio-chrome button,
+    .studio-chrome .studio-card,
+    .studio-chrome .chrome-nav-dot,
+    .studio-chrome .chrome-card-dot,
+    .studio-chrome .chrome-external-arrow,
+    .studio-chrome .chrome-home::after,
+    .studio-chrome ::-webkit-scrollbar-thumb {
+      transition: none !important;
+    }
+    .studio-chrome .studio-card:active {
+      transform: none;
+    }
+  }
+
+  /* Atmospheric canvas — a soft radial wash + a barely-there grain so
+     the white doesn't read as dead PowerPoint. Apply on the outermost
+     scene wrapper. The blue bloom is anchored top-left; right side
+     stays pristine for chat content. */
+  .canvas-atmosphere {
+    background:
+      radial-gradient(120% 80% at 12% 0%, var(--atmo-1) 0%, transparent 55%),
+      radial-gradient(80% 100% at 100% 100%, var(--atmo-2) 0%, transparent 60%),
+      var(--atmo-3);
+  }
+
+  /* Brand gradient utilities — pair with `style={{ background: '...' }}`
+     in JSX, or apply these classes to any element that should inherit
+     the YourGPT identity surface. Both pull from --gradient-primary /
+     --gradient-atmosphere so a single token edit updates every place. */
+  .bg-gradient-primary    { background: var(--gradient-primary); }
+  .bg-gradient-atmosphere { background: var(--gradient-atmosphere); }
+  /* Grain disabled for now — re-enable by removing display:none. */
+  .canvas-atmosphere::before {
+    content: '';
+    position: absolute; inset: 0;
+    pointer-events: none;
+    display: none;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image:
+      radial-gradient(hsl(var(--foreground) / 0.10) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body { background: #0a0a0a; }
+  #root { width: 100%; height: 100vh; }
+}
+
+/* Tailwind v4: expose the HSL tokens as direct color utilities. */
+@theme {
+  --color-background:           hsl(var(--background));
+  --color-foreground:           hsl(var(--foreground));
+  --color-card:                 hsl(var(--card));
+  --color-card-foreground:      hsl(var(--card-foreground));
+  --color-primary:              hsl(var(--primary));
+  --color-primary-foreground:   hsl(var(--primary-foreground));
+  --color-secondary:            hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted:                hsl(var(--muted));
+  --color-muted-foreground:     hsl(var(--muted-foreground));
+  --color-border:               hsl(var(--border));
+  --color-ring:                 hsl(var(--ring));
+
+  /* Elevation — usable as `shadow-sm/md/lg/xl` Tailwind utilities. */
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+
+  /* Radius — usable as `rounded-md/lg/xl/pill`. */
+  --radius-xs:   var(--radius-xs);
+  --radius-sm:   var(--radius-sm);
+  --radius-md:   var(--radius-md);
+  --radius-lg:   var(--radius-lg);
+  --radius-xl:   var(--radius-xl);
+  --radius-2xl:  var(--radius-2xl);
+  --radius-pill: 9999px;
+
+  /* ─────────────────────────────────────────────────────────────────────
+     Video type scale — sized for a 1920×1080 canvas. Use these tokens
+     EXCLUSIVELY in scenes (no `text-3xl` / inline `fontSize`). Pairs each
+     size with sensible line-height + tracking so text always sits well.
+
+       text-display   104px / 1.05  Intro hero ("Fix response inconsistencies")
+       text-title-1    56px / 1.10  Scene punchlines ("Same question.")
+       text-title-2    40px / 1.15  Section titles ("Different sources.")
+       text-title-3    30px / 1.25  Taglines, dashboard h1s
+       text-body-lg    26px / 1.35  Chat bubble copy
+       text-body       20px / 1.4   Subtitles, hints
+       text-body-sm    16px / 1.45  Source badge labels, list rows
+       text-label      14px / 1.4   Buttons, filter chips, meta
+       text-caption    12px / 1.4   Tiny meta text under cards
+       text-micro      10px / 1.3   Kind chips (PDF, FAQ), eyebrows
+     ───────────────────────────────────────────────────────────────────── */
+  /* Tracking + weight convention — display + title sizes use the same tight
+     register the IntroOutro uses (-0.06em on display, -0.05em on title-1).
+     Pair them with these weights so the project reads with one voice:
+
+       text-display  → font-semibold (600)   body-of-piece scene punchlines
+                    → font-medium  (500)   intro entries (refined)
+                    → font-bold    (700)   reserved for closing brand stamps
+       text-title-1  → font-semibold (600)   default scene titles
+                    → font-bold    (700)   when extra emphasis is needed
+       text-title-2  → font-semibold (600)   section titles
+       text-title-3  → font-bold    (700)   dashboard h1s, taglines
+
+     Smaller sizes (body / label / caption / micro) keep their natural weight
+     range — typically font-normal / font-medium / font-semibold per role. */
+  --text-display:                104px;
+  --text-display--line-height:   1.04;
+  --text-display--letter-spacing: -0.06em;
+
+  --text-title-1:                56px;
+  --text-title-1--line-height:   1.08;
+  --text-title-1--letter-spacing: -0.05em;
+
+  --text-title-2:                40px;
+  --text-title-2--line-height:   1.12;
+  --text-title-2--letter-spacing: -0.04em;
+
+  --text-title-3:                30px;
+  --text-title-3--line-height:   1.22;
+  --text-title-3--letter-spacing: -0.025em;
+
+  --text-body-lg:                26px;
+  --text-body-lg--line-height:   1.35;
+
+  --text-body:                   20px;
+  --text-body--line-height:      1.4;
+
+  --text-body-sm:                16px;
+  --text-body-sm--line-height:   1.45;
+
+  --text-label:                  14px;
+  --text-label--line-height:     1.4;
+
+  --text-caption:                12px;
+  --text-caption--line-height:   1.4;
+  --text-caption--letter-spacing: 0.01em;
+
+  --text-micro:                  10px;
+  --text-micro--line-height:     1.3;
+  --text-micro--letter-spacing:  0.06em;
+}
